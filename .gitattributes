@@ -1,0 +1,9 @@
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.flac binary
+*.m4a binary
+*.aiff binary
+*.jsonl text eol=lf
+web/data.js linguist-generated=true
+catalog/*.json* linguist-generated=true

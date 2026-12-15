@@ -1,0 +1,8 @@
+# Locally available reference material, never include it in releases.
+/offline/
+/exports/
+/.venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.tmp

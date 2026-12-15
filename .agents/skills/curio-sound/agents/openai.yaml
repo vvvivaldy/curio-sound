@@ -1,0 +1,4 @@
+interface:
+  display_name: "Curio Sound"
+  short_description: "Поиск музыки и эффектов, монтаж и титры"
+  default_prompt: "Используй $curio-sound, чтобы подобрать музыку, синхронизировать эффекты и сохранить титры."

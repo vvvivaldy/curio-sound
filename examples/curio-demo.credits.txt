@@ -1,0 +1,24 @@
+Curio Sound
+Edited, levelled and mixed. See the accompanying timing plan.
+
+saf-45db45664399689d · Adding the Sun · CC0-1.0 · https://github.com/SoundSafari/CC0-1.0-Music
+
+kit-whoosh-fast-soft · Whoosh Fast Soft · CC0-1.0 · https://github.com/wyzowl/sfx-kit
+
+kit-impact-medium-soft · Impact Medium Soft · CC0-1.0 · https://github.com/wyzowl/sfx-kit
+
+kit-click-button-soft · Click Button Soft · CC0-1.0 · https://github.com/wyzowl/sfx-kit
+
+kit-pop-small-in · Pop Small In · CC0-1.0 · https://github.com/wyzowl/sfx-kit
+
+kit-data-countup-short · Data Countup Short · CC0-1.0 · https://github.com/wyzowl/sfx-kit
+
+kit-data-number-land · Data Number Land · CC0-1.0 · https://github.com/wyzowl/sfx-kit
+
+kit-appear-flip-quick · Appear Flip Quick · CC0-1.0 · https://github.com/wyzowl/sfx-kit
+
+kit-notification-success-soft · Notification Success Soft · CC0-1.0 · https://github.com/wyzowl/sfx-kit
+
+kit-riser-1s-soft · Riser 1S Soft · CC0-1.0 · https://github.com/wyzowl/sfx-kit
+
+kit-sting-warm-short · Sting Warm Short · CC0-1.0 · https://github.com/wyzowl/sfx-kit

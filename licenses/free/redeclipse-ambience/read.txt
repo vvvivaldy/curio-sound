@@ -1,0 +1,16 @@
+Files:
+alarm.ogg
+alien_world.ogg
+city_15.ogg
+city_16.ogg
+eerie_ambience.ogg
+eerie_wind.ogg
+fire_loop.ogg
+loop_sad.ogg
+ominous.ogg
+war_distant.ogg
+water_drops.ogg
+---
+Author: garsipal
+License: CC0
+Credits appreciated but not required.

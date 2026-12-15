@@ -1,0 +1,64 @@
+{
+  "duration_ms": 10000,
+  "events": [
+    {
+      "id": "saf-45db45664399689d",
+      "at_ms": 0,
+      "peak_dbfs": -11.5,
+      "fade_in_ms": 220,
+      "fade_out_ms": 1300,
+      "length_ms": 8900
+    },
+    {
+      "id": "kit-whoosh-fast-soft",
+      "at_ms": 550,
+      "peak_dbfs": -5.5
+    },
+    {
+      "id": "kit-impact-medium-soft",
+      "at_ms": 760,
+      "peak_dbfs": -6.5
+    },
+    {
+      "id": "kit-click-button-soft",
+      "at_ms": 1880,
+      "peak_dbfs": -5.5
+    },
+    {
+      "id": "kit-pop-small-in",
+      "at_ms": 2240,
+      "peak_dbfs": -5.5
+    },
+    {
+      "id": "kit-data-countup-short",
+      "at_ms": 3250,
+      "peak_dbfs": -10.5
+    },
+    {
+      "id": "kit-data-number-land",
+      "at_ms": 3870,
+      "peak_dbfs": -6.5
+    },
+    {
+      "id": "kit-appear-flip-quick",
+      "at_ms": 5340,
+      "peak_dbfs": -8.5
+    },
+    {
+      "id": "kit-notification-success-soft",
+      "at_ms": 5950,
+      "peak_dbfs": -6.5
+    },
+    {
+      "id": "kit-riser-1s-soft",
+      "at_ms": 8000,
+      "peak_dbfs": -10.5
+    },
+    {
+      "id": "kit-sting-warm-short",
+      "at_ms": 8000,
+      "peak_dbfs": -3.5,
+      "fade_out_ms": 90
+    }
+  ]
+}

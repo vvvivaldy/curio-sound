@@ -1,0 +1,16 @@
+# Curio Sound
+
+> Offline-first sound library. English and Russian keywords. JSON CLI and read-only MCP. The default pool needs no credit according to its sources.
+
+- [Agent workflow](AGENTS.md)
+- [Agent integration, Astra examples and fallback](docs/AI.md)
+- [Cue design](docs/EDITING.md)
+- [Sources and usage rules](docs/SOURCES.md)
+- [Small curated index](catalog/picks.json)
+- [Timeline example](examples/product.json)
+- [Schema](examples/timeline.schema.json)
+
+Start with python3 curio.py search "soft click" --max 0.3 -n 3
+Check python3 curio.py info ID
+Use python3 curio.py export ID --out NEW_DIR
+Search filters take seconds. Cue positions are in milliseconds. Use existing IDs only.

@@ -1,0 +1,40 @@
+{
+  "free": {
+    "repo": "Robj1925/free-sfx-library",
+    "commit": "813cc8a0956de622a273504a2d173e1462894e3b"
+  },
+  "gfxer": {
+    "repo": "GFXER/sfx-library",
+    "commit": "84cc18ba249fbface6e6a4328978ac98935ce9c8"
+  },
+  "kit": {
+    "repo": "wyzowl/sfx-kit",
+    "commit": "92780e7ab0cdfb557497a988089c47f46e8c7412"
+  },
+  "soundcn": {
+    "repo": "kapishdima/soundcn",
+    "commit": "7cbfbb3f56e8548b81fb26410bdcea657447d087"
+  },
+  "earshot": {
+    "repo": "Leonxlnx/earshot",
+    "commit": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97"
+  },
+  "esc": {
+    "repo": "karolpiczak/ESC-50",
+    "commit": "33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6"
+  },
+  "safari": {
+    "repo": "SoundSafari/CC0-1.0-Music",
+    "commit": "655388f987eacf6d08d73080fcc3e727f267bfde"
+  },
+  "fma": {
+    "repo": "mdeff/fma",
+    "commit": "607364e7d8263f890d23c838802f29637600611f",
+    "url": "https://os.unil.cloud.switch.ch/fma/fma_full.zip",
+    "size": 943642698636,
+    "metadata_sha1": "f0df49ffe5f2a6008d7dc83c6915b31835dfe733",
+    "zip_sha1": "0f0ace23fbe9ba30ecb7e95f763e435ea802b8ab",
+    "end_sha256": "0d1994d551ba185942e27476520c6df3a401c0d40828c86bcae2892b5ee77cc5",
+    "start_sha256": "90cb1c81a9903500bf5aaa5b308994a24d411d489c58b4337e1681126227c379"
+  }
+}

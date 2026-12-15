@@ -1,0 +1,50 @@
+{
+  "total": 14404,
+  "included": 10993,
+  "bundled": 333,
+  "by_source": {
+    "kit": 320,
+    "earshot": 1273,
+    "safari": 267,
+    "fma": 437,
+    "free": 7543,
+    "gfxer": 60,
+    "soundcn": 695,
+    "esc": 398
+  },
+  "policy": {
+    "free": 10595,
+    "review": 1869,
+    "nc": 1542,
+    "credit": 398
+  },
+  "sizes": 4603805083,
+  "categories": {
+    "ui": "Интерфейс",
+    "transition": "Переходы",
+    "hit": "Удары",
+    "tech": "Технологии",
+    "logo": "Заставки",
+    "foley": "Предметы",
+    "nature": "Природа",
+    "ambient": "Атмосферы",
+    "animal": "Животные",
+    "voice": "Голос и люди",
+    "transport": "Транспорт",
+    "game": "Игры",
+    "instrument": "Инструменты",
+    "music": "Музыка",
+    "film": "Кино",
+    "other": "Разное"
+  },
+  "sources": {
+    "kit": "SFX Kit",
+    "free": "Free SFX",
+    "gfxer": "GFXER",
+    "soundcn": "soundcn",
+    "earshot": "Earshot",
+    "esc": "ESC-50",
+    "fma": "FMA",
+    "safari": "SoundSafari"
+  }
+}

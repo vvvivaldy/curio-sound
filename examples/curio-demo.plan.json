@@ -1,0 +1,137 @@
+{
+  "duration_ms": 10000,
+  "events": [
+    {
+      "id": "saf-45db45664399689d",
+      "at_ms": 0,
+      "start_ms": 0,
+      "trim_ms": 0,
+      "sync_ms": 0,
+      "sync_method": "start",
+      "rate": 1,
+      "length_ms": 8900,
+      "gain_db": -10.42,
+      "path": "sounds/music/saf-45db45664399689d.mp3"
+    },
+    {
+      "id": "kit-whoosh-fast-soft",
+      "at_ms": 550,
+      "start_ms": 451.0,
+      "trim_ms": 0,
+      "sync_ms": 99,
+      "sync_method": "author:move-peak",
+      "rate": 1,
+      "length_ms": 250.0,
+      "gain_db": 8.05,
+      "path": "sounds/transition/kit-whoosh-fast-soft.wav"
+    },
+    {
+      "id": "kit-impact-medium-soft",
+      "at_ms": 760,
+      "start_ms": 747.0,
+      "trim_ms": 0,
+      "sync_ms": 13,
+      "sync_method": "author:instant",
+      "rate": 1,
+      "length_ms": 210.0,
+      "gain_db": 1.7,
+      "path": "sounds/hit/kit-impact-medium-soft.wav"
+    },
+    {
+      "id": "kit-click-button-soft",
+      "at_ms": 1880,
+      "start_ms": 1871.0,
+      "trim_ms": 0,
+      "sync_ms": 9,
+      "sync_method": "author:instant",
+      "rate": 1,
+      "length_ms": 16.0,
+      "gain_db": 3.49,
+      "path": "sounds/ui/kit-click-button-soft.wav"
+    },
+    {
+      "id": "kit-pop-small-in",
+      "at_ms": 2240,
+      "start_ms": 2230.0,
+      "trim_ms": 0,
+      "sync_ms": 10,
+      "sync_method": "author:instant",
+      "rate": 1,
+      "length_ms": 40.0,
+      "gain_db": 2.12,
+      "path": "sounds/ui/kit-pop-small-in.wav"
+    },
+    {
+      "id": "kit-data-countup-short",
+      "at_ms": 3250,
+      "start_ms": 3250.0,
+      "trim_ms": 0,
+      "sync_ms": 0,
+      "sync_method": "author:action-start",
+      "rate": 1,
+      "length_ms": 621.0,
+      "gain_db": 0.44,
+      "path": "sounds/tech/kit-data-countup-short.wav"
+    },
+    {
+      "id": "kit-data-number-land",
+      "at_ms": 3870,
+      "start_ms": 3859.0,
+      "trim_ms": 0,
+      "sync_ms": 11,
+      "sync_method": "author:instant",
+      "rate": 1,
+      "length_ms": 233.0,
+      "gain_db": 2.41,
+      "path": "sounds/tech/kit-data-number-land.wav"
+    },
+    {
+      "id": "kit-appear-flip-quick",
+      "at_ms": 5340,
+      "start_ms": 5185.0,
+      "trim_ms": 0,
+      "sync_ms": 155,
+      "sync_method": "author:arrival",
+      "rate": 1,
+      "length_ms": 178.0,
+      "gain_db": 3.42,
+      "path": "sounds/transition/kit-appear-flip-quick.wav"
+    },
+    {
+      "id": "kit-notification-success-soft",
+      "at_ms": 5950,
+      "start_ms": 5950.0,
+      "trim_ms": 0,
+      "sync_ms": 0,
+      "sync_method": "author:instant",
+      "rate": 1,
+      "length_ms": 530.0,
+      "gain_db": 10.49,
+      "path": "sounds/ui/kit-notification-success-soft.wav"
+    },
+    {
+      "id": "kit-riser-1s-soft",
+      "at_ms": 8000,
+      "start_ms": 7018.0,
+      "trim_ms": 0,
+      "sync_ms": 982,
+      "sync_method": "author:arrival",
+      "rate": 1,
+      "length_ms": 1190.0,
+      "gain_db": 7.57,
+      "path": "sounds/transition/kit-riser-1s-soft.wav"
+    },
+    {
+      "id": "kit-sting-warm-short",
+      "at_ms": 8000,
+      "start_ms": 7893.0,
+      "trim_ms": 0,
+      "sync_ms": 107,
+      "sync_method": "author:instant",
+      "rate": 1,
+      "length_ms": 1672.0,
+      "gain_db": 12.49,
+      "path": "sounds/logo/kit-sting-warm-short.wav"
+    }
+  ]
+}

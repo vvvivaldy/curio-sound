@@ -1,0 +1,478 @@
+{
+ "Интерфейс и приложение": [
+  {
+   "id": "kit-click-button-soft",
+   "title": "Click Button Soft",
+   "duration_ms": 16,
+   "sync_ms": 9,
+   "policy": "free",
+   "path": "sounds/ui/kit-click-button-soft.wav"
+  },
+  {
+   "id": "kit-click-mouse-soft",
+   "title": "Click Mouse Soft",
+   "duration_ms": 99,
+   "sync_ms": 9,
+   "policy": "free",
+   "path": "sounds/ui/kit-click-mouse-soft.wav"
+  },
+  {
+   "id": "kit-click-toggle-on-soft",
+   "title": "Click Toggle On Soft",
+   "duration_ms": 38,
+   "sync_ms": 30,
+   "policy": "free",
+   "path": "sounds/ui/kit-click-toggle-on-soft.wav"
+  },
+  {
+   "id": "kit-click-toggle-off-soft",
+   "title": "Click Toggle Off Soft",
+   "duration_ms": 52,
+   "sync_ms": 40,
+   "policy": "free",
+   "path": "sounds/ui/kit-click-toggle-off-soft.wav"
+  },
+  {
+   "id": "kit-notification-success-soft",
+   "title": "Notification Success Soft",
+   "duration_ms": 530,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "sounds/ui/kit-notification-success-soft.wav"
+  },
+  {
+   "id": "kit-notification-error-soft",
+   "title": "Notification Error Soft",
+   "duration_ms": 566,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "sounds/ui/kit-notification-error-soft.wav"
+  },
+  {
+   "id": "kit-notification-message-in-soft",
+   "title": "Notification Message In Soft",
+   "duration_ms": 423,
+   "sync_ms": 46,
+   "policy": "free",
+   "path": "sounds/ui/kit-notification-message-in-soft.wav"
+  },
+  {
+   "id": "kit-keyboard-typing-steady-medium",
+   "title": "Keyboard Typing Steady Medium",
+   "duration_ms": 1532,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "sounds/ui/kit-keyboard-typing-steady-medium.wav"
+  },
+  {
+   "id": "sfx-832c83c11f4584",
+   "title": "Click Soft",
+   "duration_ms": 91,
+   "sync_ms": 7,
+   "policy": "free",
+   "path": "offline/sounds/ui/sfx-832c83c11f4584.flac"
+  },
+  {
+   "id": "sfx-424f5a9b2dff04",
+   "title": "Back 001",
+   "duration_ms": 61,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "offline/sounds/ui/sfx-424f5a9b2dff04.mp3"
+  }
+ ],
+ "Монтаж и титры": [
+  {
+   "id": "kit-whoosh-fast-soft",
+   "title": "Whoosh Fast Soft",
+   "duration_ms": 250,
+   "sync_ms": 99,
+   "policy": "free",
+   "path": "sounds/transition/kit-whoosh-fast-soft.wav"
+  },
+  {
+   "id": "kit-swipe-fast-soft",
+   "title": "Swipe Fast Soft",
+   "duration_ms": 206,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "sounds/transition/kit-swipe-fast-soft.wav"
+  },
+  {
+   "id": "kit-pop-small-in",
+   "title": "Pop Small In",
+   "duration_ms": 40,
+   "sync_ms": 10,
+   "policy": "free",
+   "path": "sounds/ui/kit-pop-small-in.wav"
+  },
+  {
+   "id": "kit-appear-flip-quick",
+   "title": "Appear Flip Quick",
+   "duration_ms": 178,
+   "sync_ms": 155,
+   "policy": "free",
+   "path": "sounds/transition/kit-appear-flip-quick.wav"
+  },
+  {
+   "id": "kit-impact-medium-soft",
+   "title": "Impact Medium Soft",
+   "duration_ms": 210,
+   "sync_ms": 13,
+   "policy": "free",
+   "path": "sounds/hit/kit-impact-medium-soft.wav"
+  },
+  {
+   "id": "kit-impact-deep-firm",
+   "title": "Impact Deep Firm",
+   "duration_ms": 1145,
+   "sync_ms": 10,
+   "policy": "free",
+   "path": "sounds/hit/kit-impact-deep-firm.wav"
+  },
+  {
+   "id": "kit-riser-1s-soft",
+   "title": "Riser 1S Soft",
+   "duration_ms": 1190,
+   "sync_ms": 982,
+   "policy": "free",
+   "path": "sounds/transition/kit-riser-1s-soft.wav"
+  },
+  {
+   "id": "kit-reverse-whoosh-short-soft",
+   "title": "Reverse Whoosh Short Soft",
+   "duration_ms": 509,
+   "sync_ms": 336,
+   "policy": "free",
+   "path": "sounds/transition/kit-reverse-whoosh-short-soft.wav"
+  },
+  {
+   "id": "kit-sting-warm-short",
+   "title": "Sting Warm Short",
+   "duration_ms": 1672,
+   "sync_ms": 107,
+   "policy": "free",
+   "path": "sounds/logo/kit-sting-warm-short.wav"
+  },
+  {
+   "id": "kit-shimmer-short-soft",
+   "title": "Shimmer Short Soft",
+   "duration_ms": 478,
+   "sync_ms": 12,
+   "policy": "free",
+   "path": "sounds/logo/kit-shimmer-short-soft.wav"
+  },
+  {
+   "id": "kit-data-countup-short",
+   "title": "Data Countup Short",
+   "duration_ms": 621,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "sounds/tech/kit-data-countup-short.wav"
+  },
+  {
+   "id": "kit-data-number-land",
+   "title": "Data Number Land",
+   "duration_ms": 233,
+   "sync_ms": 11,
+   "policy": "free",
+   "path": "sounds/tech/kit-data-number-land.wav"
+  },
+  {
+   "id": "kit-digital-glitch-subtle",
+   "title": "Digital Glitch Subtle",
+   "duration_ms": 164,
+   "sync_ms": 20,
+   "policy": "free",
+   "path": "sounds/tech/kit-digital-glitch-subtle.wav"
+  },
+  {
+   "id": "kit-move-zoom-in",
+   "title": "Move Zoom In",
+   "duration_ms": 566,
+   "sync_ms": 489,
+   "policy": "free",
+   "path": "sounds/transition/kit-move-zoom-in.wav"
+  }
+ ],
+ "Предметы и движение": [
+  {
+   "id": "kit-writing-pen-write",
+   "title": "Writing Pen Write",
+   "duration_ms": 1328,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "sounds/foley/kit-writing-pen-write.wav"
+  },
+  {
+   "id": "kit-props-page-turn",
+   "title": "Props Page Turn",
+   "duration_ms": 540,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "sounds/foley/kit-props-page-turn.wav"
+  },
+  {
+   "id": "kit-mechanical-shutter-light",
+   "title": "Mechanical Shutter Light",
+   "duration_ms": 110,
+   "sync_ms": 10,
+   "policy": "free",
+   "path": "sounds/foley/kit-mechanical-shutter-light.wav"
+  },
+  {
+   "id": "kit-money-coin-drop",
+   "title": "Money Coin Drop",
+   "duration_ms": 681,
+   "sync_ms": 10,
+   "policy": "free",
+   "path": "sounds/foley/kit-money-coin-drop.wav"
+  },
+  {
+   "id": "ear-design-door-knock",
+   "title": "Door Knock",
+   "duration_ms": 393,
+   "sync_ms": 3,
+   "policy": "free",
+   "path": "offline/sounds/hit/ear-design-door-knock.flac"
+  },
+  {
+   "id": "ear-design-step-gravel",
+   "title": "Step Gravel",
+   "duration_ms": 314,
+   "sync_ms": 2,
+   "policy": "free",
+   "path": "offline/sounds/foley/ear-design-step-gravel.flac"
+  },
+  {
+   "id": "ear-design-train-pass",
+   "title": "Train Pass",
+   "duration_ms": 4979,
+   "sync_ms": 214,
+   "policy": "free",
+   "path": "offline/sounds/transport/ear-design-train-pass.flac"
+  },
+  {
+   "id": "ear-design-applause-audience",
+   "title": "Applause Audience",
+   "duration_ms": 3500,
+   "sync_ms": 288,
+   "policy": "free",
+   "path": "offline/sounds/voice/ear-design-applause-audience.flac"
+  }
+ ],
+ "Фон и природа": [
+  {
+   "id": "ear-design-room-tone-quiet",
+   "title": "Room Tone Quiet",
+   "duration_ms": 20000,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "offline/sounds/ambient/ear-design-room-tone-quiet.flac"
+  },
+  {
+   "id": "ear-design-city-street",
+   "title": "City Street",
+   "duration_ms": 20000,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "offline/sounds/ambient/ear-design-city-street.flac"
+  },
+  {
+   "id": "ear-design-cafe-busy",
+   "title": "Cafe Busy",
+   "duration_ms": 20000,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "offline/sounds/ambient/ear-design-cafe-busy.flac"
+  },
+  {
+   "id": "ear-design-forest-morning",
+   "title": "Forest Morning",
+   "duration_ms": 20000,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "offline/sounds/nature/ear-design-forest-morning.flac"
+  },
+  {
+   "id": "ear-design-rain-leaves",
+   "title": "Rain Leaves",
+   "duration_ms": 12000,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "sounds/nature/ear-design-rain-leaves.flac"
+  },
+  {
+   "id": "ear-design-wind-trees",
+   "title": "Wind Trees",
+   "duration_ms": 20000,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "offline/sounds/nature/ear-design-wind-trees.flac"
+  },
+  {
+   "id": "ear-design-waves-rocks",
+   "title": "Waves Rocks",
+   "duration_ms": 20000,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "offline/sounds/nature/ear-design-waves-rocks.flac"
+  },
+  {
+   "id": "ear-design-fire-camp",
+   "title": "Fire Camp",
+   "duration_ms": 20000,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "offline/sounds/nature/ear-design-fire-camp.flac"
+  },
+  {
+   "id": "ear-design-dog-bark",
+   "title": "Dog Bark",
+   "duration_ms": 464,
+   "sync_ms": 70,
+   "policy": "free",
+   "path": "offline/sounds/animal/ear-design-dog-bark.flac"
+  },
+  {
+   "id": "esc-1-17367-a-10",
+   "title": "Rain",
+   "duration_ms": 5000,
+   "sync_ms": 0,
+   "policy": "credit",
+   "path": "offline/sounds/nature/esc-1-17367-a-10.flac"
+  }
+ ],
+ "Игра": [
+  {
+   "id": "sfx-b95da856af5143",
+   "title": "Click 8Bit",
+   "duration_ms": 91,
+   "sync_ms": 7,
+   "policy": "free",
+   "path": "offline/sounds/ui/sfx-b95da856af5143.mp3"
+  },
+  {
+   "id": "ear-design-coin-chip",
+   "title": "Coin Chip",
+   "duration_ms": 570,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "offline/sounds/game/ear-design-coin-chip.flac"
+  },
+  {
+   "id": "ear-design-jump-chip",
+   "title": "Jump Chip",
+   "duration_ms": 304,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "offline/sounds/game/ear-design-jump-chip.flac"
+  },
+  {
+   "id": "ear-design-one-up-chip",
+   "title": "One Up Chip",
+   "duration_ms": 832,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "offline/sounds/game/ear-design-one-up-chip.flac"
+  },
+  {
+   "id": "ear-design-drone-dark",
+   "title": "Drone Dark",
+   "duration_ms": 8221,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "offline/sounds/ambient/ear-design-drone-dark.flac"
+  },
+  {
+   "id": "sfx-72a2271c9d6f14",
+   "title": "2022 10 19 Frozen Shores Pop",
+   "duration_ms": 230,
+   "sync_ms": 1,
+   "policy": "free",
+   "path": "offline/sounds/ui/sfx-72a2271c9d6f14.flac"
+  }
+ ],
+ "Музыка": [
+  {
+   "id": "saf-9173c0a8db750bfd",
+   "title": "Lovely Piano Song",
+   "duration_ms": 95869,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "sounds/music/saf-9173c0a8db750bfd.mp3"
+  },
+  {
+   "id": "fma-065651",
+   "title": "Aria da Capo è Fine",
+   "duration_ms": 170133,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "sounds/music/fma-065651.mp3"
+  },
+  {
+   "id": "saf-45db45664399689d",
+   "title": "Adding the Sun",
+   "duration_ms": 176014,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "sounds/music/saf-45db45664399689d.mp3"
+  },
+  {
+   "id": "fma-088931",
+   "title": "Skipping in the No Standing Zone",
+   "duration_ms": 64078,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "sounds/music/fma-088931.mp3"
+  },
+  {
+   "id": "saf-e9b3c1b60440fcc9",
+   "title": "Adventure",
+   "duration_ms": 84793,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "offline/music/saf-e9b3c1b60440fcc9.mp3"
+  },
+  {
+   "id": "saf-3d732096935726af",
+   "title": "Bit Bit Loop",
+   "duration_ms": 76852,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "sounds/music/saf-3d732096935726af.mp3"
+  },
+  {
+   "id": "saf-ccd33792a1fec3ea",
+   "title": "Alien Spaceship Atmosphere",
+   "duration_ms": 124056,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "sounds/music/saf-ccd33792a1fec3ea.mp3"
+  },
+  {
+   "id": "saf-c933d85c18aa30dc",
+   "title": "Ambient Bongos",
+   "duration_ms": 87641,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "sounds/music/saf-c933d85c18aa30dc.mp3"
+  },
+  {
+   "id": "fma-140389",
+   "title": "Fouler l'horizon",
+   "duration_ms": 107737,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "sounds/music/fma-140389.mp3"
+  },
+  {
+   "id": "fma-134445",
+   "title": "Above the Earth",
+   "duration_ms": 254235,
+   "sync_ms": 0,
+   "policy": "free",
+   "path": "offline/music/fma-134445.mp3"
+  }
+ ]
+}
