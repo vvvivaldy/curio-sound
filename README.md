@@ -1,19 +1,21 @@
 # Curio Sound
 
-**10 993 аудиофайла** · 10 252 эффекта и семпла · 741 музыкальная запись · Earshot · CLI и MCP
+Find a recording, synthesize a new sound or mix cues against a timeline. Curio Sound includes a local browser player, the Earshot synthesizer, a command line and an MCP server for AI agents.
 
-[English quick start](docs/QUICKSTART.md) · [Скачать архивы](https://github.com/vvvivaldy/curio-sound/releases/tag/v1.0.0) · [Каталог для ИИ](https://raw.githubusercontent.com/vvvivaldy/curio-sound/v1.0.0/catalog/downloads.jsonl)
+**10,993 recordings** · 10,252 effects and samples · 741 music tracks and loops · 8 source libraries
 
-## Рекомендуемый первый шаг — скачать всю библиотеку
+[Download the project](https://github.com/vvvivaldy/curio-sound/archive/refs/heads/main.zip) · [Audio packs](https://github.com/vvvivaldy/curio-sound/releases/tag/v1.0.1) · [AI agents](AGENTS.md) · [Listen to the demo](examples/curio-demo.wav) · [Licenses](THIRD_PARTY.md)
+
+## Recommended first step — install the complete library
 
 > [!IMPORTANT]
-> Перед началом работы установите полный комплект. Команда `install` загружает все звуки и музыку из GitHub Releases, проверяет SHA‑256 каждого файла и готовит Earshot без моделей прослушивания. Повторный запуск пропускает готовые файлы.
+> Run `python3 curio.py install` before starting a project. It downloads the remaining 10,660 recordings, verifies every file and sets up Earshot without listening models. Running it again reuses verified recordings.
 
-1. [Скачайте проект в ZIP](https://github.com/vvvivaldy/curio-sound/archive/refs/heads/main.zip), распакуйте и откройте папку с `curio.py` в терминале. Нужен **CPython 3.12 с pip**. Подготовьте около **7 ГБ** свободного места с учётом временных архивов.
-2. Выполните в этой папке `python3 curio.py install`. На Windows используйте `py -3.12 curio.py install`.
-3. Когда появится `"verified": 10993` и `"missing_required": 0`, откройте `index.html`. Поиск, прослушивание и синтез работают локально.
+1. Install **CPython 3.12 with pip**. Allow about **7 GB of free space** during setup, including temporary files. The installed collection uses about 5.2 GB on the tested Mac.
+2. Extract the [project ZIP](https://github.com/vvvivaldy/curio-sound/archive/refs/heads/main.zip). Open a terminal in the folder containing `curio.py` and run `python3 curio.py install`. On Windows use `py -3.12 curio.py install`.
+3. Look for `"verified": 10993` and `"missing_required": 0`. Open `index.html` in a browser. Playback, search and synthesis work offline.
 
-Если предпочитаете Git, выполните с нуля
+If you prefer Git, start here.
 
 ```sh
 git clone https://github.com/vvvivaldy/curio-sound.git
@@ -21,24 +23,40 @@ cd curio-sound
 python3 curio.py install
 ```
 
-Для установки только аудио используйте `python3 curio.py install --audio-only` с Python 3.11+. В исходной папке уже есть 333 записи, включая 12 музыкальных треков. Остальные 10 660 файлов занимают около 4,5 ГБ в трёх архивах. [Установка вручную и восстановление](docs/MAINTENANCE.md).
+The starter checkout includes 333 recordings, including 12 music tracks. For all audio without Earshot dependencies, use `python3 curio.py install --audio-only` with Python 3.11 or later. Three release packs contain about 4.5 GB of audio. See [manual downloads, transfers and recovery](docs/MAINTENANCE.md).
 
-## Скачать отдельный файл или найти его через ИИ
+## Find a sound
+
+Try **soft click**, **footsteps on gravel** or **rain on a tin roof**. Filter by source, category, duration and license. Click a waveform to start there, or click the title to see the file path, license and sync point. Use the heart to save favorites in the current browser. Press `/` to search, Space to play or pause and the arrow keys to move between results.
+
+The default filter shows 10,595 recordings that require no credit according to their sources. Select **Credit required** for the 398 attributed clips or **All local files** to browse the full collection.
 
 ```sh
-python3 curio.py search "шаги по гравию" --release -n 3
+python3 curio.py search "soft click" --max 0.3 -n 3
+python3 curio.py search "piano" --category music --min 60 -n 4
+python3 curio.py info kit-whoosh-fast-soft
+python3 curio.py export kit-click-button-soft kit-whoosh-fast-soft --out exports/ui
+python3 curio.py export esc-1-17367-a-10 --policy credit --out exports/rain
+```
+
+`export` checks the file hash and writes audio, `manifest.json` and `credits.txt` into a new or empty folder. Add `--inline` for a TypeScript data URI module per short clip up to 1 MiB, or `--wav` for 24-bit, 48 kHz WAV via FFmpeg.
+
+If your browser restricts local files, run `python3 curio.py serve` and open [127.0.0.1:8765](http://127.0.0.1:8765/). The server listens only on this computer. Stop it with Ctrl+C.
+
+## Download one recording
+
+```sh
+python3 curio.py search "footsteps on gravel" --release -n 3
 python3 curio.py fetch ear-design-step-gravel
 ```
 
-Поиск `--release` видит все опубликованные записи ещё до установки. По умолчанию он показывает звуки без обязательных титров. Добавьте `--policy credit` для записей с указанием авторства. Для MCP используйте `curio_search` с `release=true`. Агентам доступны [карта архивов](catalog/release.json), [индекс файлов](https://raw.githubusercontent.com/vvvivaldy/curio-sound/v1.0.0/catalog/downloads.jsonl) и [инструкции](AGENTS.md).
+`--release` searches the published collection even before installation. Use `--policy credit` to include attributed recordings. A single `fetch` retrieves the chosen file and verifies its SHA-256. For music beyond the release, `--catalog` searches an additional index of 106,574 FMA tracks and 8,555 SoundSafari files. The catalogue includes reference-only records. Check the policy and availability before export.
 
-**[Файл проигрывателя](index.html)** · [Earshot для Astra](docs/EARSHOT.md) · [Синтез в браузере](docs/GENERATION.md) · [Демо, 10 секунд](examples/curio-demo.wav) · [Инструкции для ИИ](docs/AI.md) · [Источники и права](docs/SOURCES.md)
+## Design a new sound
 
-## Создать звук с Astra
+### Earshot
 
-В комплект входит оригинальный **Earshot 1.0.0**. Он синтезирует на процессоре и не загружает модели прослушивания. Доступны 922 звуковых дизайна, 252 звука банка, 99 готовых рецептов и собственные многослойные рецепты. Команда `install` уже включает его настройку. Для установки одного только генератора используйте `python3 tools/setup_earshot.py` под CPython 3.12.
-
-Попросите ассистента с доступом к папке «Сделай через Earshot четыре шага по гравию за две секунды, добавь дождь и отдалённый гром. Сохрани дорожки и сведи их». [Послушать пример](examples/earshot/walk.wav) · [Изменить дождь и гром](examples/earshot/roof.json) · [Команды и параметры](docs/EARSHOT.md)
+The bundled [Earshot 1.0.0](docs/EARSHOT.md) renders 922 designs, 252 bank sounds and 99 cookbook recipes on the CPU. Combine layers, vary a seed or resynthesize a recording you supply. To install only Earshot, run `python3 tools/setup_earshot.py`.
 
 ```sh
 python3 curio.py earshot status
@@ -46,86 +64,36 @@ python3 curio.py earshot take --id ear-design-step-gravel --events 4 --duration-
 python3 curio.py earshot make --set film --format wav -o exports/film
 ```
 
-## Создать звук в браузере
+[Listen to footsteps in the rain](examples/earshot/walk.wav) · [Edit the storm recipe](examples/earshot/roof.json) · [See the timeline](examples/earshot/walk.timeline.json)
 
-Нажмите **Создать звук** в [проигрывателе](index.html). Введите «тёплый пролёт слева направо 850 мс», сравните три варианта и сохраните WAV и рецепт. Браузеру достаточно файлов этой папки. Установка нейросети не нужна.
+### Browser synth
 
-[Послушать заставку Curio](examples/generation/curio.wav) · [Изменить её рецепт](examples/generation/curio.recipe.json) · [Все настройки и примеры](docs/GENERATION.md)
-
-У браузерного генератора 27 типов звука. Для запуска этого же синтезатора из терминала или через MCP нужны Python 3.11+ и Node.js 18+. Команда `make` создаёт новые звуки, `search` находит уже имеющиеся.
+Select **Create sound** and enter **warm whoosh left to right 850 ms**. Compare three takes, download the WAV or save the JSON recipe. Choose **Open recipe** to reproduce a take. The [browser synth](docs/GENERATION.md) has 27 sound types and runs directly in the browser. The equivalent CLI and MCP commands require Node.js 18 or later.
 
 ```sh
-python3 curio.py make "мягкий щелчок 85 мс" --variants 3 --out exports/clicks
+python3 curio.py make "soft click 85 ms" --variants 3 --out exports/clicks
 python3 curio.py make --set ui --theme warm --out exports/app
 python3 curio.py make --recipe examples/generation/curio.recipe.json --out exports/intro.wav
 ```
 
-## Найти звук
+## Mix a timeline
 
-Откройте `index.html` в браузере. Попробуйте «мягкий щелчок», «дождь», «переход» или «пианино». Выберите **Музыка** в первом списке, затем длительность и источник. Поиск по ключевым словам учитывает синонимы. При пустом результате сократите запрос до одного-двух слов.
-
-- Треугольник воспроизводит звук. Нажатие на волну начинает с выбранного места. Название открывает карточку с длительностью, ID, лицензией и точкой синхронизации.
-- Сердце добавляет запись в избранное текущего браузера. **Для ИИ** собирает текст задания с ID избранных записей или текущего звука.
-- Значок копирования даёт ID, стрелка вниз сохраняет аудиофайл. Для ESC‑10 скопируйте титры из карточки. Команда `export` ниже создаёт их автоматически.
-- Клавиша `/` открывает поиск. Пробел управляет воспроизведением, стрелки влево и вправо переключают записи, когда фокус вне формы.
-
-В полном комплекте фильтр «Без атрибуции» показывает **10 595** записей. Ещё **398** доступны с указанием авторства. Для просмотра обеих групп выберите «Все локальные». На категории приходятся **10 252 эффекта, семпла и звуковых фона** и **741 музыкальная запись** общей длительностью около **25 часов**. В музыке есть 704 трека из SoundSafari и FMA, 34 из Free SFX и три лупа Earshot. Это подсчёт разных файлов по SHA‑256. Одно исполнение может встречаться в нескольких форматах.
-
-## Использовать в проекте
-
-Для запуска из терминала в этой папке нужен Python 3.11 или новее. Базовые команды работают без установки пакетов.
-
-```sh
-python3 curio.py search "мягкий щелчок" --max 0.3 -n 3
-python3 curio.py search "пианино" --category music --min 60 -n 4
-python3 curio.py info kit-whoosh-fast-soft
-python3 curio.py export kit-click-button-soft kit-whoosh-fast-soft --out exports/ui
-python3 curio.py export kit-click-button-soft --inline --out exports/web
-```
-
-`export` проверяет контрольную сумму и сохраняет аудио, `manifest.json` и `credits.txt`. Для нового экспорта укажите пустую папку. `--inline` создаёт модуль TypeScript с данными звука до 1 МиБ. Для преобразования в WAV добавьте `--wav` и установите FFmpeg, если его нет.
-
-Команда `python3 curio.py export esc-1-17367-a-10 --policy credit --out exports/rain` требует записи ESC‑10 из полного комплекта. При передаче файла сохраните титры.
-
-[Монтажный пример](examples/product.json) совмещает 11 событий из стартового комплекта. Для просчёта таймкодов достаточно Python, для рендера нужен FFmpeg.
+The [ten-second example](examples/product.json) places 11 cues, including a music bed. Python can calculate the plan. FFmpeg renders the final WAV.
 
 ```sh
 python3 curio.py mix examples/product.json --plan
 python3 curio.py mix examples/product.json --out exports/demo.wav
 ```
 
-[Правила монтажа](docs/EDITING.md) объясняют, где оставить тишину, как ставить переходы и подбирать громкость. [Краткая подборка](catalog/picks.json) поможет выбрать звук, даже если ассистент умеет только читать файлы.
+[Editing guide](docs/EDITING.md) · [Timing plan](examples/curio-demo.plan.json) · [Credits](examples/curio-demo.credits.txt)
 
-## Запустить локальный веб-режим
+## Connect an AI agent
 
-```sh
-python3 curio.py serve
-```
+Start with [AGENTS.md](AGENTS.md) or [llms.txt](llms.txt). The [agent guide](docs/AI.md) covers Astra, Codex, MCP and text-only clients. Use `python3 curio.py mcp` for local stdio access. Pass `release=true` to `curio_search` to discover uninstalled sounds. The **AI guide** button in the player prepares a prompt with the current sound or favorites.
 
-Откройте [127.0.0.1:8765](http://127.0.0.1:8765/). Это дополнительный способ запуска для браузеров, которые ограничивают локальные файлы. Сервер слушает только этот компьютер. `Ctrl+C` его останавливает.
+[Pack manifest](catalog/release.json) · [Public JSONL file index](https://raw.githubusercontent.com/vvvivaldy/curio-sound/v1.0.1/catalog/downloads.jsonl) · [Small curated selection](catalog/picks.json)
 
-## Расширить выбор
-
-В дополнительных индексах хранятся сведения о 106 574 треках FMA и 8 555 разных файлах SoundSafari, включая загруженные. Поиск обращается к локальным метаданным. `--catalog` включает результаты вне папки. Для дополнительных композиций доступны `info`, `fetch` и `export` по точному ID.
-
-```sh
-python3 curio.py search --catalog --source fma --category music --min 120 -n 5
-python3 curio.py search --catalog --source safari --policy all "piano" -n 5
-```
-
-`python3 curio.py fetch ID` загружает отдельный опубликованный звук или разрешённую композицию. Для FMA сервер должен поддерживать HTTP Range. Для дополнительной проверки тегов FMA нужен `ffprobe`. Команда проверяет размер и хеш, а затем кладёт файл в `offline/music/`. Его можно найти через `--catalog` и экспортировать по ID. Веб-подборка фиксирована. Новые загрузки и пользовательские экспорты занимают дополнительное место. Режим `review` предназначен для справки.
-
-## Перенести или восстановить
-
-**Если у вас уже есть полная коллекция, для переноса скопируйте папку `curio-sound` целиком, включая `offline/` и скрытые каталоги `.git/`, `.agents/`, `.earshot-runtime/`.** Сохраните её структуру. С Earshot, зависимостями и историей Git библиотека занимает около 5,2 ГБ. Контрольные суммы всех записей и точные версии источников входят в репозиторий.
-
-| Что переносится | Что будет доступно |
-| --- | --- |
-| Вся папка | 10 993 файла, автономный проигрыватель, два генератора на совместимом Mac |
-| Обычный Git-клон | Браузерный синтез, исходники Earshot, инструкции, каталоги и 333 стартовые записи, включая 12 композиций |
-| Только `exports/` | Аудио выбранного проекта с манифестом и титрами |
-
-Большая подборка `offline/` исключена из истории Git, чтобы не хранить аудио дважды. При необходимости [восстановите коллекцию из закреплённых источников](docs/MAINTENANCE.md). Внешний Git-репозиторий для работы не нужен.
+## Verify and maintain
 
 ```sh
 python3 curio.py stats
@@ -133,8 +101,8 @@ python3 curio.py check --full
 python3 -m unittest discover -s tests
 ```
 
-`check --full` читает 10 993 файла и сравнивает SHA‑256. Для стартового клона используйте `check`. Прежде чем передавать медиаматериалы другим людям, проверьте [условия источников](docs/SOURCES.md).
+For the starter edition use `python3 curio.py check`. The large `offline/` folder and platform-specific `.earshot-runtime/` stay out of Git history. See [maintenance](docs/MAINTENANCE.md) for moving an installed collection.
 
-## Лицензии
+## Licenses
 
-Собственный код Curio Sound доступен по [MIT](LICENSE). У аудиофайлов, данных и сторонних компонентов свои условия. [Уведомления и атрибуция](THIRD_PARTY.md) · [Авторство ESC‑10](licenses/ESC-10-credits.txt).
+Curio Sound's original software is available under the [MIT license](LICENSE). Audio, metadata and third-party components have their own terms. See [source details](docs/SOURCES.md), [third-party notices](THIRD_PARTY.md) and [ESC-10 credits](licenses/ESC-10-credits.txt).

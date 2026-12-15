@@ -1,172 +1,121 @@
-# Tokens on each line form a synonym group. Long Cyrillic words can match by stem.
-щелчок щелчк клик нажатие click clicks tick tap button
-мягк нежны аккуратн тихи деликатн soft subtle gentle mellow calm quiet light smooth
-коротк быстр резки fast quick short snap small
-длинн медленн плавн slow long smooth
-мощн тяжел жестк сильн hard strong bold massive big heavy
-кнопк кнопоч button tap toggle switch press
-переключ включ выключ toggle switch rocker
-наведени hover rollover
-успех успешн готово подтвержд завершен success confirm done positive approval
-ошибк отказ неудач error wrong fail failure deny denied negative
-оповещен уведомлен сообщени notification message alert chime ping bell
-интерфейс приложение ui interface click tap toggle
-набор печать печатан клавиш клавиатур typing type keyboard typewriter key
-переход взмах пролёт пролет свист свайп вжух вуш свуш пролист whoosh woosh swoosh swish sweep transition swipe zip
-обратн назад перемот reverse rewind backward
-нарастани подъем подъём райзер нагнетани riser rise build swell
-падени спад снижение fall faller down drop
-появлен выскакив поп пузырь лопн pop bloop appear bubble
-исчезнов исчеза vanish poof out dissolve
-карточк лист бумаг страниц paper page card flip turn receipt
-приземлен удар акцент ударн стук impact slam hit land thud punch knock
-зум приближ отдален zoom
-камера затвор вспышк фото camera shutter flash
-глитч помех сбой glitch static noise corrupt interference
-бас низк саб дроп низы bass sub subdrop boom rumble
-кинематограф кино трейлер эпич cinematic film trailer dramatic
-цифр цифров технолог сканирован digital tech scan data
-логотип лого заставк интро аутро финал logo sting stinger jingle intro outro
-сверк блеск звезд искр sparkle shine glitter shimmer twinkle
-колокольч звонок звон звен bell ding ring chime
-отсчет таймер тикан час time clock countdown tick timer
-деньг касс монет оплат coin cash money register card
-награда очки бонус победа выигрыш coin reward pickup victory win fanfare
-прыжок прыжк jump hop bounce
-игра игров аркад ретро пиксель game arcade retro 8bit chip chiptune
-магия магич заклинан magic spell wizard
-шаги шаг шагов ходьба ходить ботинк footstep footsteps step walk boots
-бег running run
-дверь двер дверц door doorway
-замок ключ lock keys key
-стекл бокал хруст glass crystal shatter break
-деревян дерев tree wood wooden
-металл желез metal metallic iron
-книг book
-карандаш ручка рисован письмо писать pencil pen writing write marker
-вода водян капли капля брызг water drop drip splash
-дождь дождя дождев ливень rain rainy drizzle shower
-гроза гром молни thunder storm thunderstorm lightning
-лес деревья лесной forest woods leaves jungle
-ветер ветра ветр wind breeze
-море моря океан волн прибой ocean sea waves beach surf
-река ручей stream river creek
-костер огонь пламя fire flames campfire fireplace
-птиц щебет чирик bird birds chirping birdcall
-кошка кошки кот мяу cat kitten meow
-собак пес лаять лай dog bark barking
-животн звер animal creature
-природ nature outdoor
-фон атмосфер окружен эмбиент амбиент ambience ambient roomtone bed background
-улиц город толпа street city urban crowd traffic
-офис офисн office
-комната комнат помещен room indoor
-машин автомобиль авто motor engine car vehicle
-поезд train railway
-самолет plane jet airplane
-аплодисмент хлопок хлопки clap clapping applause crowd
-смех смеется laugh laughing
-голос речь vocal voice announcer spoken
-дракон монстр рык monster dragon growl roar
-счетчик диаграмм график числ data countup chart number bar
-музык песн трек мелоди music soundtrack song
-петля цикл зацикл луп loop looping
-барабан бит ритм drum drums percussion kick snare beat
-пианино фортепиано роял piano classical keys
-оркестр струнн скрипк orchestra orchestral strings violin
-гитар guitar acoustic
-классик классическ classical baroque
-джаз jazz swing
-рок rock
-электрон electronic synth electro
-народн фолк folk acoustic
-инструментал слов instrumental
-спокойн расслаб медитац calm ambient relaxing soft peaceful slow gentle quiet chill piano
-бодр весел радост позитив cheerful happy sunny upbeat joyful playful bright fun
-тревог напряжен драмат мрачн страшн хоррор dark horror scary fear tension suspense eerie anxiety dramatic
-космос космич фантаст sci spaceship space alien
-винтаж пленк пленоч film tape vinyl vintage
-тепл warm organic
-праздник празднич салют фейерверк fireworks celebration party confetti
-мышк мыши мышь mouse
-шелест rustle rustling slide paper foliage leaves
-шум noise ambience waves sea water background room city
-ночн ночь night evening dark
-мягк мягкая мягкое soft
-видеоигр game
-дождик drops rain
-смех сме laugh laughter
-всплыва попап pop popup
-заставк джингл sting logo jingle
-нажати button tap press
-города городск city urban
-свайпнуть swipe whoosh
-минималистич minimal subtle light
-обратного reverse
-печатная машинка typewriter typing
-безопасн safe
-птицы пение birds chirping sing singing
-тяжелый мощный глухой deep heavy impact
-переход свип move whoosh
-# Earshot materials, actions, environments and recipe names
-грави щебн щебень gravel
-гальк камешк pebbles
-бетон concrete
-трав траве травы газон lawn grass
-каблук heels
-снег сугроб snow powder
-лед льда льду льдом ice
-камень камн stone rock rocks
-полу пол доска доски половиц floor floorboard
-плитк кафел tile
-ветки веточк twigs branches
-листв листь leaves foliage
-лужа лужи луже лужам puddle
-грязь грязи mud
-крыше крышу крыша крыши кровл roof
-жестян жестянк жестяно tin
-зонт umbrella
-палатк tent
-окно окну окна стеклу window
-раскат грохот roll rumble
-далек отдаленн дальн distant
-град hail
-трещин треск хруст crack cracking crackle
-водопад waterfall
-кран faucet tap
-воды воде воду water
-порыв gust
-сердце сердцебиен сердца heart heartbeat
-дыхани вдох выдох breath breathing gasp
-лавина лавины лавину avalanche
-ворота воротам gate
-скрип creak creaky squeak
-дверной дверн door doorbell
-хлопан захлоп slam
-открыт открыв open opening
-закрыт закрыв close closing shut
-ящик drawer
-пробка пробки cork
-шампанск champagne
-бокалы бокал glass glasses
-будильник сигнализац alarm
-кофемашин coffee
-чайник kettle
-блендер blender
-лифт elevator lift
-двигател мотор engine motor
-сирен siren
-вертолет helicopter
-взлет takeoff launch
-ракет rocket
-космическ космос звездолет spaceship space
-портал portal
-крыль wings
-призрак привиден ghost
-робот robot
-маленьк мини tiny little small
-калимб kalimba
-маримб marimba
-вибрафон vibraphone
-арфа арфы harp
-гонг gong
+# English search terms. Each line contains related words.
+click clicks tick tap button
+soft subtle gentle mellow calm quiet light smooth
+fast quick short snap small
+slow long smooth
+hard strong bold massive big heavy
+button tap toggle switch press
+toggle switch rocker
+hover rollover
+success confirm done positive approval
+error wrong fail failure deny denied negative
+notification message alert chime ping bell
+ui interface click tap toggle
+typing type keyboard typewriter key
+whoosh woosh swoosh swish sweep transition swipe zip
+reverse rewind backward
+riser rise build swell
+fall faller down drop
+pop bloop appear bubble
+vanish poof out dissolve
+paper page card flip turn receipt
+impact slam hit land thud punch knock
+camera shutter flash
+glitch static noise corrupt interference
+bass sub subdrop boom rumble
+cinematic film trailer dramatic
+digital tech scan data
+logo sting stinger jingle intro outro
+sparkle shine glitter shimmer twinkle
+bell ding ring chime
+time clock countdown tick timer
+coin cash money register card
+coin reward pickup victory win fanfare
+jump hop bounce
+game arcade retro 8bit chip chiptune
+magic spell wizard
+footstep footsteps step walk boots
+running run
+door doorway
+lock keys key
+glass crystal shatter break
+tree wood wooden
+metal metallic iron
+pencil pen writing write marker
+water drop drip splash
+rain rainy drizzle shower
+thunder storm thunderstorm lightning
+forest woods leaves jungle
+wind breeze
+ocean sea waves beach surf
+stream river creek
+fire flames campfire fireplace
+bird birds chirping birdcall
+cat kitten meow
+dog bark barking
+animal creature
+nature outdoor
+ambience ambient roomtone bed background
+street city urban crowd traffic
+room indoor
+motor engine car vehicle
+train railway
+plane jet airplane
+clap clapping applause crowd
+laugh laughing
+vocal voice announcer spoken
+monster dragon growl roar
+data countup chart number bar
+music soundtrack song
+loop looping
+drum drums percussion kick snare beat
+piano classical keys
+orchestra orchestral strings violin
+guitar acoustic
+classical baroque
+jazz swing
+electronic synth electro
+folk acoustic
+calm ambient relaxing soft peaceful slow gentle quiet chill piano
+cheerful happy sunny upbeat joyful playful bright fun
+dark horror scary fear tension suspense eerie anxiety dramatic
+sci spaceship space alien
+film tape vinyl vintage
+warm organic
+fireworks celebration party confetti
+rustle rustling slide paper foliage leaves
+noise ambience waves sea water background room city
+night evening dark
+drops rain
+laugh laughter
+pop popup
+sting logo jingle
+button tap press
+city urban
+swipe whoosh
+minimal subtle light
+typewriter typing
+birds chirping sing singing
+deep heavy impact
+move whoosh
+lawn grass
+snow powder
+stone rock rocks
+floor floorboard
+twigs branches
+leaves foliage
+roll rumble
+crack cracking crackle
+faucet tap
+heart heartbeat
+breath breathing gasp
+creak creaky squeak
+door doorbell
+open opening
+close closing shut
+glass glasses
+elevator lift
+engine motor
+takeoff launch
+spaceship space
+tiny little small

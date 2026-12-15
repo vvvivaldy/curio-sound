@@ -27,17 +27,17 @@ def read():
 
 
 def tokens(s):
-    return re.findall(r"[^\W_]+",unicodedata.normalize("NFC",s.lower().replace("ё","е")))
+    return re.findall(r"[^\W_]+",unicodedata.normalize("NFC",s.lower()))
 
 
 def synonyms(q):
     result = []
     for key in tokens(q):
-        if key in {"для","на","из","и","под","с","со","в","по","a","for","of","the","звук","эффект","sound","sfx"}:
+        if key in {"a","an","for","of","the","on","in","with","sound","sfx"}:
             continue
         alt = {key}
         for words in WORDS:
-            if key in words or any(w[0] >= "а" and len(w)>=4 and key.startswith(w) for w in words):
+            if key in words:
                 alt.update(words)
         result.append((key, alt))
     return result

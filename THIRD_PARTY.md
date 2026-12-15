@@ -18,4 +18,4 @@ Audio terms follow each source's declarations. See [CC0 1.0](licenses/CC0-1.0.tx
 
 **FMA metadata.** Michaël Defferrard, Kirell Benzi, Pierre Vandergheynst and Xavier Bresson. [FMA: A Dataset for Music Analysis](https://github.com/mdeff/fma), ISMIR 2017. Metadata under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Curio selected and combined fields, mapped genres and licenses, and added file paths, hashes and measurements. The FMA software license is [MIT](licenses/FMA-code.txt). Catalogue-only references do not grant rights to the underlying recordings.
 
-[Detailed source notes in Russian](docs/SOURCES.md) · [Per-record catalogue](catalog/library.jsonl)
+[Detailed source notes](docs/SOURCES.md) · [Per-record catalogue](catalog/library.jsonl)

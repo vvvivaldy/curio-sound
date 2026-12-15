@@ -1,25 +1,25 @@
-# Как озвучить сцену
+# Editing a scene with sound
 
-Начните с действия зрителя или героя. На какой момент он должен обратить внимание? Отметьте эти моменты на таймлайне. Если движение уже подчёркнуто ударом в музыке, сначала попробуйте оставить его без дополнительного эффекта. Дайте ключевой реплике прозвучать без помех.
+Mark the moments the viewer should notice. Play the picture with the music and dialogue first. A musical accent may already cover the movement. Leave pauses around important words.
 
-## Подбор по событию
+## Pick sounds by event
 
-| Событие | Первый вариант для пробы | Куда поставить акцент |
+| Event | First choice | Placement |
 | --- | --- | --- |
-| Кнопка или переключатель | `kit-click-button-soft` | Кадр нажатия. При частых нажатиях чередуйте тембры |
-| Смена короткого заголовка | `kit-appear-flip-quick` | Момент смены текста. Для субтитров обычно достаточно выделить одно слово |
-| Карточка летит и встаёт на место | `kit-whoosh-fast-soft` и `kit-impact-medium-soft` | Первый звук на максимальную скорость, второй на остановку. У тихой карточки можно оставить один |
-| Обновляется счётчик | `kit-data-countup-short` и `kit-data-number-land` | Выделите начало движения и итоговое значение |
-| Загрузка прошла успешно | `kit-notification-success-soft` | Подтверждение результата, когда интерфейс уже изменился |
-| Переход к логотипу | `kit-riser-1s-soft` и `kit-sting-warm-short` | Сведите подъём и начало музыкальной фразы к одной точке. Сохраните хвост аккорда |
-| Дождь за окном | `ear-design-rain-leaves` | Заведите фон до смены плана, сделайте плавный выход |
-| Пауза между фразами | `ear-design-room-tone-quiet` | Если в исходной записи есть естественный фон, попробуйте его первым |
+| Button press or toggle | `kit-click-button-soft` | Align with the press. Rotate a few related takes for repeated input. |
+| Title change | `kit-appear-flip-quick` | Hit the text change. For captions, accent one key word. |
+| Card slides into place | `kit-whoosh-fast-soft` and `kit-impact-medium-soft` | Align the pass with maximum speed and the impact with the stop. One cue may be enough. |
+| Counter update | `kit-data-countup-short` and `kit-data-number-land` | Mark the start and final number. |
+| Successful upload | `kit-notification-success-soft` | Wait until the interface confirms success. |
+| Logo reveal | `kit-riser-1s-soft` and `kit-sting-warm-short` | Bring the rise and chord together on the reveal. Preserve the chord's tail. |
+| Steps on gravel | `ear-design-step-gravel` | Place the attack on contact. Use [Earshot](EARSHOT.md) to create a sequence. |
+| Gap in dialogue | `ear-design-room-tone-quiet` | Try room tone from the original recording first. |
 
-Это адаптация рекомендаций [SFX Kit](https://github.com/wyzowl/sfx-kit) и [GFXER](https://github.com/GFXER/sfx-library/tree/84cc18ba249fbface6e6a4328978ac98935ce9c8/skills/sfx-library) к доступным ID. [Другие варианты по задачам](../catalog/picks.json) включают музыку и предметные звуки. Для звуков `kit-` команда `info` возвращает авторские `guide.use_for`, `guide.avoid_for`, диапазоны длительности и скорости, сведения о сочетаемости и измерения `analysis`. В оригинальной карточке поля `guide` используют секунды.
+Adapted from [SFX Kit](https://github.com/wyzowl/sfx-kit) and [GFXER](https://github.com/GFXER/sfx-library/tree/84cc18ba249fbface6e6a4328978ac98935ce9c8/skills/sfx-library). Inspect each ID with `python3 curio.py info ID`.
 
-## Синхронизация
+## Align the action
 
-Задайте `at_ms` в миллисекундах от начала проекта. Для кадра с номером `n` при нумерации от нуля это `1000 × n / fps`. При частоте 30000/1001 используйте полную дробь. В `at_ms` укажите время события. Команда `mix` сама учтёт `sync_ms`.
+Set `at_ms` to the intended event time measured from the beginning of the project. For zero-based frame `n` use `1000 × n / fps`. Keep fractional rates such as 30000/1001 exact. The mixer aligns the sound's internal sync point once.
 
 ```text
 start = at_ms − sync_ms / rate
@@ -27,15 +27,15 @@ start_ms = max(0, start)
 trim_ms = max(0, −start) × rate
 ```
 
-Для `kit-whoosh-fast-soft` авторская точка находится на 99 мс, пик амплитуды на 95 мс. Когда карточка проходит центр на 600 мс, звук начинается на 501 мс. Если то же движение приходится на 30 мс и `rate=1.1`, начало проекта отсекает первые 66 мс исходника. При важной атаке перенесите событие позже. Проверьте `trim_ms` в плане.
+The author marked `kit-whoosh-fast-soft` at 99 ms. Its waveform peak occurs at 95 ms. Use the author mark. For a card crossing the center at 600 ms, the sound begins at 501 ms. If the crossing is at 30 ms, trim 69 ms from the source at normal speed.
 
-- `author:*` обозначает авторскую привязку. Метки `estimated-peak` и `estimated-onset` рассчитаны по сигналу, `start` означает начало файла. Чтобы задать собственную опору внутри файла, добавьте `sync_ms` в событие.
-- `rate` одновременно меняет высоту и длительность. Сначала пробуйте значения из карточки. Для `kit-whoosh-fast-soft` допустимый по рекомендации диапазон 0,85–1,2. Музыку с вокалом лучше резать по фразам. Оценка BPM приблизительна.
-- `length_ms` задаёт длину звучания после изменения скорости. `fade_in_ms` и `fade_out_ms` смягчают края. Каждый ограничен половиной длины клипа. Оставляйте место для естественного окончания.
+- `author:*` is an authored anchor. `estimated-peak` and `estimated-onset` come from the waveform. `start` means the beginning of the file. Set `sync_ms` in the event to choose your own anchor.
+- `rate` changes pitch and duration together. Start with the suggested range on the sound's card. For this whoosh try 0.85–1.2. Keep vocal music at its intended speed.
+- `length_ms` is the duration after speed adjustment. Each fade is limited to half the played length. Leave room for natural decay.
 
-## Пример на полторы секунды
+## A 1.5-second example
 
-Сохраните этот фрагмент как `card.json`. Для запуска из корня библиотеки выполните `python3 curio.py mix card.json --plan` и затем `python3 curio.py mix card.json --out exports/card.wav`.
+Save this as `card.json`. Preview it with `python3 curio.py mix card.json --plan`. Render with `python3 curio.py mix card.json --out exports/card.wav`.
 
 ```json
 {
@@ -48,32 +48,18 @@ trim_ms = max(0, −start) × rate
 }
 ```
 
-В [полном примере](../examples/product.json) есть музыкальная подложка. [Готовый WAV](../examples/curio-demo.wav), [план](../examples/curio-demo.plan.json) и [титры](../examples/curio-demo.credits.txt) показывают результат. Для своего проекта используйте [схему JSON](../examples/timeline.schema.json). Один рендер вмещает до 128 событий и до одного часа.
+The [longer example](../examples/product.json) adds music. Compare the [WAV](../examples/curio-demo.wav), [plan](../examples/curio-demo.plan.json) and [credits](../examples/curio-demo.credits.txt).
 
-## Громкость и проверка
+## Level and delivery
 
-`peak_dbfs` задаёт целевой пик исходной дорожки до сведения. По умолчанию у эффекта он равен −24 dBFS, у музыки −28 dBFS. Это отправная точка. Сначала выставьте разборчивую речь в редакторе, затем проверьте фон и акценты вместе с ней. На короткие нажатия под репликой попробуйте −33…−27 dBFS. Если теряются согласные, убавьте эффект или сдвиньте его в паузу.
+`peak_dbfs` sets the target sample peak of a source before mixing. Defaults are −24 dBFS for effects and −28 dBFS for music. Establish intelligible dialogue first and bring cues up until they support the action. Sample peaks alone do not measure perceived loudness.
 
-Скрипт отдаёт отдельную стереодорожку WAV 48 кГц, 24 бит. Для речи используйте монтажную программу. Сэмпловый пик дорожки не показывает воспринимаемую громкость всего ролика. Измерьте LUFS и true peak уже с голосом и проверьте переходы в моно, в наушниках и на небольшом динамике.
+FFmpeg renders a separate 24-bit, 48 kHz stereo WAV. Add it under the narration in the editor. Check the first and last frame, clipped tails, doubled attacks, mono playback, small speakers and speech clarity. For attribution-required clips, include `--policy credit` and keep the exported credits.
+
+## Embed a short sound in an app
 
 ```sh
-ffmpeg -hide_banner -i exports/card.wav -af ebur128=peak=true -f null -
+python3 curio.py export kit-click-button-soft --inline --out exports/web
 ```
 
-## Встроить короткий звук в приложение
-
-По образцу [soundcn](https://github.com/kapishdima/soundcn) можно упаковать звук в самостоятельный файл TypeScript. Выполните `python3 curio.py export kit-click-button-soft --inline --out exports/ui`. Поместите модуль рядом со своим кодом и воспроизводите звук по действию пользователя. Учитывайте настройку отключения звука в приложении.
-
-```ts
-import click from "./kit-click-button-soft"
-
-const tap = new Audio(click)
-export function playClick(enabled: boolean) {
-  if (!enabled) return
-  tap.currentTime = 0
-  tap.volume = 0.3
-  void tap.play().catch(() => {})
-}
-```
-
-Для музыки сохраните отдельный аудиофайл. Встраивание в код увеличивает загрузку страницы.
+The TypeScript module contains an audio data URI. Each input must be at most 1 MiB. Trigger playback after a user gesture, respect mute preferences and avoid stacking a new sound on every pointer movement.

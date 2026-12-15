@@ -6,42 +6,42 @@
   studio.id="studio";
   studio.setAttribute("aria-labelledby","studioTitle");
   studio.innerHTML=`
-    <button class="dismiss" aria-label="Закрыть генератор"></button>
-    <h2 id="studioTitle">Создать звук</h2>
+    <button class="dismiss" aria-label="Close generator"></button>
+    <h2 id="studioTitle">Create sound</h2>
     <form id="studioForm">
-      <label class="studioPrompt">Описание
-        <input id="brief" aria-label="Описание звука" maxlength="500" autocomplete="off" value="Мягкий звук успеха">
+      <label class="studioPrompt">Description
+        <input id="brief" aria-label="Sound description" maxlength="500" autocomplete="off" value="Soft success chime">
       </label>
       <div class="suggestions">
-        <button type="button">Пролёт слева направо</button>
-        <button type="button">Стеклянный звон</button>
-        <button type="button">Дождь по кругу</button>
+        <button type="button">Whoosh left to right</button>
+        <button type="button">Glass chime</button>
+        <button type="button">Rain loop</button>
       </div>
       <div class="controls">
-        <label>Тип<select id="instrument" aria-label="Тип звука"><option value="">По описанию</option></select></label>
-        <label>Тембр<select id="tone" aria-label="Тембр"><option value="">По описанию</option></select></label>
-        <label>Длина, мс<input type="number" min="20" max="12000" step="1" id="clipLength" placeholder="Авто"></label>
+        <label>Type<select id="instrument" aria-label="Sound type"><option value="">From prompt</option></select></label>
+        <label>Tone<select id="tone" aria-label="Tone"><option value="">From prompt</option></select></label>
+        <label>Duration (ms)<input type="number" min="20" max="12000" step="1" id="clipLength" placeholder="Auto"></label>
       </div>
       <div class="createRow">
-        <button id="generate" class="pill" type="submit">Создать 3 варианта</button>
-        <button type="button" class="loadRecipe">Открыть рецепт</button>
-        <input type="file" accept=".json,application/json" hidden id="recipeFile" aria-label="Файл рецепта JSON">
+        <button id="generate" class="pill" type="submit">Generate 3 takes</button>
+        <button type="button" class="loadRecipe">Open recipe</button>
+        <input type="file" accept=".json,application/json" hidden id="recipeFile" aria-label="JSON recipe file">
       </div>
     </form>
     <p role="alert" id="synthError" hidden></p>
     <section class="takes" hidden>
       <div id="takesHeading"><strong></strong><span></span></div>
-      <div class="compare" role="group" aria-label="Выбор варианта"></div>
+      <div class="compare" role="group" aria-label="Select a take"></div>
       <div class="audition">
-        <button aria-label="Слушать вариант" id="listenTake"></button>
-        <button class="envelope" aria-label="Слушать вариант с выбранного места"></button>
+        <button aria-label="Play take" id="listenTake"></button>
+        <button class="envelope" aria-label="Play take from here"></button>
         <time id="length"></time>
       </div>
       <div class="measure"></div>
-      <div class="downloads"><a id="saveWav">Скачать WAV</a><a id="saveRecipe">Сохранить рецепт JSON</a></div>
+      <div class="downloads"><a id="saveWav">Download WAV</a><a id="saveRecipe">Save JSON recipe</a></div>
       <small id="selectionNote"></small>
     </section>
-    <small class="privacy">Синтез на устройстве · WAV 48 кГц, 24 бита · Без отправки данных</small>`;
+    <small class="privacy">Generated locally · 48 kHz, 24-bit WAV · No uploads</small>`;
   document.body.append(studio);
   const el=sel=>studio.querySelector(sel);
   el(".dismiss").innerHTML=icon("close");
@@ -65,7 +65,7 @@
     stop();
     pending++;
     el("#generate").disabled=false;
-    el("#generate").textContent="Создать 3 варианта";
+    el("#generate").textContent="Generate 3 takes";
     for(const url of objectURLs)URL.revokeObjectURL(url);
     objectURLs.length=0;
     section.hidden=true;takes=[];showError("");
@@ -77,7 +77,7 @@
   }
   function markPlay() {
     play.innerHTML=icon(preview.paused?"play":"pause",25);
-    play.setAttribute("aria-label",preview.paused?"Слушать вариант":"Пауза варианта");
+    play.setAttribute("aria-label",preview.paused?"Play take":"Pause take");
   }
   function select(index){
     stop();
@@ -92,9 +92,9 @@
     saveRecipe.href=take.json;
     saveRecipe.download=file+".recipe.json";
     el("#takesHeading strong").textContent=names.join(" + ")+" · "+synth.themes[recipe.theme][0];
-    el("#takesHeading span").textContent="№ "+recipe.seed;
-    el("#length").textContent=(recipe.duration_ms/1000).toFixed(3).replace(".",",")+" с";
-    el(".measure").textContent=(recipe.loop?"Петля":"Акцент "+report.sync_ms+" мс")+"   ·   Пик "+report.peak_dbfs+" dBFS";
+    el("#takesHeading span").textContent="Seed "+recipe.seed;
+    el("#length").textContent=(recipe.duration_ms/1000).toFixed(3)+" s";
+    el(".measure").textContent=(recipe.loop?"Loop":"Sync "+report.sync_ms+" ms")+"   ·   Peak "+report.peak_dbfs+" dBFS";
     const path=take.waveform.map((v,i)=>{
       const h=Math.max(.6,v*.27);
       return "M"+(2+i*4)+" "+(28-h)+"v"+h*2;
@@ -108,7 +108,7 @@
     const id=pending;
     const button=el("#generate");
     button.disabled=true;
-    button.textContent="Создаю…";
+    button.textContent="Generating…";
     requestAnimationFrame(()=>{
       if(id!==pending)return;
       try {
@@ -124,15 +124,15 @@
         tabs.replaceChildren();
         for(const [i,take] of takes.entries()){
           const b=document.createElement("button");
-          b.textContent="Вариант "+(i+1);
+          b.textContent="Take "+(i+1);
           b.onclick=()=>{select(i);listen()};
           tabs.append(b);
         }
-        el("#selectionNote").textContent=matches.length?"Выбран первый тип. Ещё в описании есть "+matches.map(k=>synth.sounds[k][0]).join(", ")+".":single?"Открыт сохранённый рецепт. Форма выше создаёт новый звук.":"";
+        el("#selectionNote").textContent=matches.length?"Using the first match. Also found "+matches.map(k=>synth.sounds[k][0]).join(", ")+".":single?"Saved recipe loaded. Use the form above to create a new sound.":"";
         section.hidden=false;
         select(0);
       }catch(error){clear();showError(error.message)}
-      finally {button.textContent="Создать 3 варианта";button.disabled=false}
+      finally {button.textContent="Generate 3 takes";button.disabled=false}
     });
   }
   function create(){
@@ -151,10 +151,10 @@
   async function listen(ratio){
     if(!takes.length)return;
     preview.volume=audio.volume;preview.muted=audio.muted;
-    if (preview.muted || !preview.volume) showError("Громкость проигрывателя выключена");
+    if (preview.muted || !preview.volume) showError("The player is muted.");
     if(ratio!=null)preview.currentTime=ratio*takes[chosen].recipe.duration_ms/1000;
     if(!preview.paused&&ratio==null){preview.pause();return}
-    try{await preview.play()}catch(e){if(e.name!=="AbortError")showError("Браузер не смог открыть WAV. Скачайте файл для проверки.")}
+    try{await preview.play()}catch(e){if(e.name!=="AbortError")showError("This browser could not play the WAV. Download it to listen.")}
   }
   preview.onplay=preview.onpause=preview.onended=markPlay;
   play.onclick=()=>listen();
@@ -163,7 +163,7 @@
   for(const field of [prompt,preset,theme,ms])field.oninput=clear;
   for(const b of studio.querySelectorAll(".suggestions button")) b.onclick=()=>{
     preset.value="";theme.value="";ms.value="";
-    prompt.value=b.textContent==="Дождь по кругу"?"Зацикленный дождь 3 с":b.textContent;
+    prompt.value=b.textContent==="Rain loop"?"Looping rain 3 s":b.textContent;
     create();
   };
   el(".loadRecipe").onclick=()=>el("#recipeFile").click();
@@ -173,7 +173,7 @@
     clear();
     const id=pending;
     try{
-      if(f.size>32768) throw Error("Максимальный размер рецепта 32 КиБ");
+      if(f.size>32768) throw Error("Recipe files must be 32 KiB or smaller.");
       const recipe=synth.validate(JSON.parse(await f.text()));
       if(id===pending&&studio.open) generate(recipe,[],true);
     }catch(error){showError(error.message)}

@@ -8,33 +8,33 @@
   const own = (o,k) => Object.prototype.hasOwnProperty.call(o,k);
   // Labels, default lengths (ms), matching terms. A trailing * means a stem.
   const sounds = {
-    success: ["Успех", 590, "успех* успеш* подтвержд* готово оплат* success confirm* complete* payment"],
-    error: ["Ошибка", 435, "ошиб* отказ* запрет* error reject* fail* invalid denied"],
-    toggle: ["Переключатель", 124, "переключ* тумблер* свитч* toggle switch"],
-    typing: ["Печать", 690, "клавиат* печат* набор typing keyboard keypress"],
-    click: ["Щелчок", 73, "щелч* клик* щелк* тап тапов нажати* кнопк* click* tick tap button"],
-    pop: ["Пузырёк", 158, "пузыр* бульк* поп хлопок pop bubble"],
-    notify: ["Уведомление", 470, "уведом* сообщен* оповещен* сигнал* пинг notify notification* ping message alert"],
-    coin: ["Монета", 375, "монет* наград* бонус* coin* reward bonus pickup"],
-    jump: ["Прыжок", 260, "прыж* прыг* jump* bounce"],
-    magic: ["Искры", 1160, "искр* сверкан* волшеб* маги* блеск* перелив* sparkle* magic* shimmer glitter"],
-    bell: ["Колокольчик", 1440, "колокол* звон* бубен* bell* ding chime*"],
-    logo: ["Заставка", 1580, "логотип* лого заставк* джингл* интро logo* jingle sting* intro ident"],
-    riser: ["Нарастание", 1450, "нарастан* подъем* райзер* нагнетан* rise riser* build* swell"],
-    whoosh: ["Пролёт", 465, "вжух* вуш* свуш* пролет* взмах* переход* свайп* свип* whoosh* swoosh* swish* swipe* sweep* transition*"],
-    bass: ["Басовый сброс", 1090, "бас* саб саббас* дроп* bass sub subdrop boom"],
-    impact: ["Удар", 680, "удар* приземл* акцент* импакт* хлоп* impact* hit slam thud landing thump"],
-    glitch: ["Глитч", 352, "глитч* помех* сбой* glitch* static corrupt*"],
-    shutter: ["Затвор", 234, "затвор* фотокамер* фотоаппарат* shutter camera"],
-    knock: ["Стук", 285, "стук* постуч* knock* woodblock"],
-    drop: ["Капля", 295, "капл* брызг* drip* drop droplet* splash"],
-    kick: ["Бочка", 392, "бочк* кик kick"],
-    snare: ["Малый барабан", 240, "снейр* барабан* snare drum"],
-    hat: ["Хай-хэт", 122, "хэт* хет hihat hi-hat hat"],
-    rain: ["Дождь", 3800, "дожд* лив* rain* shower drizzle"],
-    wind: ["Ветер", 4200, "ветер ветра ветр* порыв* wind* breeze"],
-    surf: ["Прибой", 5200, "прибой* прибо* волн* море моря океан* surf wave* ocean sea"],
-    drone: ["Гул", 3600, "гул* дрон* эмбиент* эмбиэнт* космос фон drone* hum ambience ambient"],
+    success: ["Success", 590, "success confirm* complete* payment"],
+    error: ["Error", 435, "error reject* fail* invalid denied"],
+    toggle: ["Toggle", 124, "toggle switch"],
+    typing: ["Typing", 690, "typing keyboard keypress"],
+    click: ["Click", 73, "click* tick tap button"],
+    pop: ["Pop", 158, "pop bubble"],
+    notify: ["Notification", 470, "notify notification* ping message alert"],
+    coin: ["Coin", 375, "coin* reward bonus pickup"],
+    jump: ["Jump", 260, "jump* bounce"],
+    magic: ["Sparkle", 1160, "sparkle* magic* shimmer glitter"],
+    bell: ["Bell", 1440, "bell* ding chime*"],
+    logo: ["Logo", 1580, "logo* jingle sting* intro ident"],
+    riser: ["Riser", 1450, "rise riser* build* swell"],
+    whoosh: ["Whoosh", 465, "whoosh* swoosh* swish* swipe* sweep* transition*"],
+    bass: ["Bass drop", 1090, "bass sub subdrop boom"],
+    impact: ["Impact", 680, "impact* hit slam thud landing thump"],
+    glitch: ["Glitch", 352, "glitch* static corrupt*"],
+    shutter: ["Camera shutter", 234, "shutter camera"],
+    knock: ["Knock", 285, "knock* woodblock"],
+    drop: ["Water drop", 295, "drip* drop droplet* splash"],
+    kick: ["Kick", 392, "kick"],
+    snare: ["Snare", 240, "snare drum"],
+    hat: ["Hi-hat", 122, "hihat hi-hat hat"],
+    rain: ["Rain", 3800, "rain* shower drizzle"],
+    wind: ["Wind", 4200, "wind* breeze"],
+    surf: ["Surf", 5200, "surf wave* ocean sea"],
+    drone: ["Drone", 3600, "drone* hum ambience ambient"],
   };
   const sets = {
     ui:["click","toggle","pop","notify","success","error"],
@@ -45,25 +45,25 @@
   const textures = new Set(["rain","wind","surf","drone"]);
   // pitch offset, brightness, tail factor, relative early-reflection level
   const themes = {
-    clean:["Чистый",0,0,1,.045], warm:["Тёплый",-2,-.28,1.08,.12],
-    glass:["Стекло",3,.46,1.38,.19], wood:["Дерево",-4,-.17,.73,.081],
-    arcade:["Ретро",2,.26,.88,.036], cinema:["Кино",-6,-.12,1.33,.25],
+    clean:["Clean",0,0,1,.045], warm:["Warm",-2,-.28,1.08,.12],
+    glass:["Glass",3,.46,1.38,.19], wood:["Wood",-4,-.17,.73,.081],
+    arcade:["Arcade",2,.26,.88,.036], cinema:["Cinema",-6,-.12,1.33,.25],
   };
   const matches = (word,pattern) => pattern.split(" ").some(k=>k.endsWith("*")?word.startsWith(k.slice(0,-1)):k===word);
   function number(v,lo,hi,label,whole=false) {
     if (!Number.isFinite(v) || (whole && !Number.isInteger(v)) || v<lo || v>hi)
-      throw Error(label+" ∈ ["+lo+", "+hi+"]"+(whole?" · целое число":""));
+      throw Error(label+" ∈ ["+lo+", "+hi+"]"+(whole?" · integer required":""));
     return v;
   }
   function keys(value,allowed) {
-    if (!value || Array.isArray(value) || typeof value!=="object") throw Error("Нужен объект JSON");
+    if (!value || Array.isArray(value) || typeof value!=="object") throw Error("Expected a JSON object");
     for (const [k,v] of Object.entries(value)) {
-      if (!allowed.includes(k)) throw Error("Неизвестный параметр " + k);
-      if (v===null) throw Error(k+" · пропущено значение");
+      if (!allowed.includes(k)) throw Error("Unknown parameter " + k);
+      if (v===null) throw Error(k+" · missing value");
     }
   }
   function named(table,name) {
-    if (typeof name!=="string" || !own(table,name)) throw Error("Доступны " + Object.keys(table).join(", "));
+    if (typeof name!=="string" || !own(table,name)) throw Error("Choose from " + Object.keys(table).join(", "));
     return name;
   }
   function flag(x,name) {
@@ -71,10 +71,10 @@
     return x;
   }
   function parse(prompt, opt={}) {
-    if (typeof prompt!=="string" || prompt.length>500) throw Error("Описание до 500 символов");
+    if (typeof prompt!=="string" || prompt.length>500) throw Error("Use a description of up to 500 characters");
     keys(opt,["preset","seed","theme","duration_ms","pitch","peak_dbfs","loop"]);
-    const raw=prompt.toLowerCase().replaceAll("ё","е").replace(/(\d),(\d)/g,"$1.$2");
-    const positive = raw.replace(/(?:^|\s)(?:без|не|without|no|not)\s+[^,.;]+/gu," ");
+    const raw=prompt.toLowerCase().replace(/(\d),(\d)/g,"$1.$2");
+    const positive = raw.replace(/(?:^|\s)(?:without|no|not)\s+[^,.;]+/gu," ");
     const words=positive.match(/[\p{L}0-9-]+/gu)||[];
     const has = pattern=>words.some(w=>matches(w,pattern));
     const hits=[];
@@ -82,30 +82,30 @@
       for (const [k,v] of Object.entries(sounds)) if (matches(word,v[2]) && !hits.includes(k)) hits.push(k);
     }
     const choice=opt.preset ?? hits[0];
-    if (!choice) throw Error("Не распознал звук. Назовите действие, выберите тип или найдите запись в библиотеке.");
+    if (!choice) throw Error("No matching sound. Describe an action, select a type or search the library.");
     const preset=named(sounds,choice);
-    const theme=opt.theme ?? (has("стек* кристал* glass* crystal*")?"glass":
-      has("деревян* wood*")?"wood":has("ретро* аркад* пиксел* retro arcade 8-bit 8bit chip*")?"arcade":
-      has("кино* эпич* трейлер* cinematic film epic trailer")?"cinema":
-      has("тепл* мягк* нежн* warm soft gentle")?"warm":"clean");
-    const time=raw.match(/(?:^|\s)(\d+(?:\.\d+)?)\s*(мс|ms|миллисекунд[аы]?|секунд[аыу]?|сек|с|s|sec|seconds?)(?=$|[\s.,!?])/u);
-    const len=opt.duration_ms??(time ? round(Number(time[1])*(/^(м|m)/u.test(time[2])?1:1000)) :
-      round(sounds[preset][1]*(has("быстр* коротк* fast short quick")?.66:has("длин* долг* протяжн* long slow")?1.65:1)));
-    const soft=has("тих* мягк* легк* нежн* soft quiet gentle subtle");
-    const bright=has("ярк* светл* звонк* bright crisp sharp")?.48:has("глух* темн* приглуш* dark muffled")?-.65:soft?-.25:0;
-    const pitch=opt.pitch??(has("низк* глубок* тяжел* deep low heavy")?-5:has("высок* тонк* high tiny")?5:0);
-    const pan=/слева направо|left to right/u.test(positive)?[-.9,.9]:/справа налево|right to left/u.test(positive)?[.9,-.9]:0;
+    const theme=opt.theme ?? (has("glass* crystal*")?"glass":
+      has("wood*")?"wood":has("retro arcade 8-bit 8bit chip*")?"arcade":
+      has("cinematic film epic trailer")?"cinema":
+      has("warm soft gentle")?"warm":"clean");
+    const time=raw.match(/(?:^|\s)(\d+(?:\.\d+)?)\s*(ms|milliseconds?|s|secs?|seconds?)(?=$|[\s.,!?])/u);
+    const len=opt.duration_ms??(time ? round(Number(time[1])*(/^m/u.test(time[2])?1:1000)) :
+      round(sounds[preset][1]*(has("fast short quick")?.66:has("long slow")?1.65:1)));
+    const soft=has("soft quiet gentle subtle");
+    const bright=has("bright crisp sharp")?.48:has("dark muffled")?-.65:soft?-.25:0;
+    const pitch=opt.pitch??(has("deep low heavy")?-5:has("high tiny")?5:0);
+    const pan=/left to right/u.test(positive)?[-.9,.9]:/right to left/u.test(positive)?[.9,-.9]:0;
     const recipe=validate({version:1,theme,seed:opt.seed??1,duration_ms:len,peak_dbfs:opt.peak_dbfs??(soft?-10:-6),
-      loop:opt.loop??has("петл* цикл* зацикл* луп* loop*"),
-      layers:[{preset,brightness:bright,pitch,pan,reverse:has("назад обратн* реверс* reverse* backwards")} ]});
+      loop:opt.loop??has("loop*"),
+      layers:[{preset,brightness:bright,pitch,pan,reverse:has("reverse* backwards")} ]});
     return {recipe,other_matches:hits.filter(k=>k!==preset)};
   }
 
   function validate(r) {
     keys(r,["version","duration_ms","seed","theme","peak_dbfs","sync_ms","loop","layers"]);
-    if (r.version!==1) throw Error("Нужен рецепт Curio версии 1");
+    if (r.version!==1) throw Error("Expected a Curio version 1 recipe");
     const ms=number(r.duration_ms,20,12000,"duration_ms",true);
-    if (!Array.isArray(r.layers)||!r.layers.length||r.layers.length>12) throw Error("В рецепте от 1 до 12 слоёв");
+    if (!Array.isArray(r.layers)||!r.layers.length||r.layers.length>12) throw Error("Use 1 to 12 layers per recipe");
     let work=0;
     const layers=r.layers.map(l=>{
       keys(l,["preset","at_ms","duration_ms","gain_db","pitch","brightness","pan","reverse","count","gap_ms"]);
@@ -114,20 +114,20 @@
       const gap=number(l.gap_ms??0,n>1?10:0,n>1?ms:0,"gap_ms",true);
       const left=ms-at-gap*(n-1);
       const dur=number(l.duration_ms??left,20,ms,"layer duration_ms",true);
-      if (dur>left) throw Error("Слой выходит за пределы файла. Уменьшите duration_ms, gap_ms или count.");
+      if (dur>left) throw Error("The layer exceeds the file length. Reduce duration_ms, gap_ms or count.");
       work+=dur*n;
       const pan=l.pan??0;
       const pair=Array.isArray(pan)?pan:[pan,pan];
-      if(pair.length!==2) throw Error("pan · число или пара");
+      if(pair.length!==2) throw Error("pan must be a number or a pair");
       pair.forEach(v=>number(v,-1,1,"pan"));
       return {preset:named(sounds,l.preset),at_ms:at,duration_ms:dur,count:n,gap_ms:gap,
         pitch:number(l.pitch??0,-24,12,"pitch"),brightness:number(l.brightness??0,-1,1,"brightness"),
         reverse:flag(l.reverse??false,"reverse"),gain_db:number(l.gain_db??0,-48,12,"gain_db"),pan};
     });
-    if(work>48000) throw Error("Суммарная длина всех слоёв и повторов ограничена 48 с");
+    if(work>48000) throw Error("The total duration of all layers and repeats cannot exceed 48 seconds");
     const loop=flag(r.loop??false,"loop");
     if (loop && (ms<400 || layers.some(l=>!textures.has(l.preset)||l.duration_ms!==ms||Array.isArray(l.pan))))
-      throw Error("Для петли подходят дождь, прибой, ветер и гул от 400 мс. Слои должны занимать весь файл с постоянной панорамой.");
+      throw Error("Loops require at least 400 ms of rain, surf, wind or drone. Each layer must span the file with a fixed pan.");
     const recipe={version:1,duration_ms:ms,theme:named(themes,r.theme??"clean"),seed:number(r.seed??1,0,2147483647,"seed",true),
       peak_dbfs:number(r.peak_dbfs??-6,-48,-1,"peak_dbfs"),loop,layers};
     if (own(r,"sync_ms")) recipe.sync_ms=number(r.sync_ms,0,ms-1,"sync_ms",true);
@@ -146,7 +146,7 @@
   function maxAmplitude(x) {
     let value=0;
     for(let i=0;i<x.length;i++) value=max(value,abs(x[i]));
-    if (!Number.isFinite(value)||value<1e-8) throw Error("Нет полезного аудиосигнала");
+    if (!Number.isFinite(value)||value<1e-8) throw Error("No audible signal");
     return value;
   }
   const ramp=(i,length)=>.5-.5*cos(Math.PI*clamp(i/length,0,1));
@@ -411,7 +411,7 @@
       profile[col]=max(profile[col],v);
       energy+=a[i]**2+b[i]**2;
     }
-    if (!Number.isFinite(energy)||hi<1e-8) throw Error("Нет полезного аудиосигнала");
+    if (!Number.isFinite(energy)||hi<1e-8) throw Error("No audible signal");
     const scale=db(recipe.peak_dbfs)/hi;
     let onset=-1;
     for(let i=0;i<n;i++) {

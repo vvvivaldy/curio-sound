@@ -13,10 +13,10 @@ from analyze import sha
 sys.path.insert(0,str(ROOT))
 import music
 
-CATEGORIES = dict(ui="Интерфейс", transition="Переходы", hit="Удары", tech="Технологии", logo="Заставки",
-                  foley="Предметы", nature="Природа", ambient="Атмосферы", animal="Животные",
-                  voice="Голос и люди", transport="Транспорт", game="Игры", instrument="Инструменты",
-                  music="Музыка", film="Кино", other="Разное")
+CATEGORIES = dict(ui="Interface", transition="Transitions", hit="Impacts", tech="Technology", logo="Logo stings",
+                  foley="Foley", nature="Nature", ambient="Ambience", animal="Animals",
+                  voice="People and voices", transport="Transport", game="Games", instrument="Instruments",
+                  music="Music", film="Film", other="Other")
 LABELS = dict(kit="SFX Kit", free="Free SFX", gfxer="GFXER", soundcn="soundcn",
               earshot="Earshot", esc="ESC-50", fma="FMA", safari="SoundSafari")
 PICKS = ["kit-whoosh-fast-soft","kit-click-button-soft","ear-design-rain-leaves","kit-pop-small-in",

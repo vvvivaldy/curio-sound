@@ -17,12 +17,12 @@ import library
 
 
 class EarshotContract(unittest.TestCase):
-    def test_russian_design_lookup(self):
+    def test_english_design_lookup(self):
         db = library.read()
-        for query, expected in (("шаги по гравию", "design/step/gravel"),
-                                ("дождь по жестяной крыше", "design/rain/tin_roof"),
-                                ("раскат грома", "design/thunder/roll"),
-                                ("магический портал", "recipe/magic_portal")):
+        for query, expected in (("footsteps on gravel", "design/step/gravel"),
+                                ("rain on a tin roof", "design/rain/tin_roof"),
+                                ("thunder roll", "design/thunder/roll"),
+                                ("magic portal", "recipe/magic_portal")):
             hit = library.search(db,query,source="earshot",catalog=True,limit=1)[0]
             self.assertEqual(hit["earshot_id"], expected)
             self.assertEqual(ear.normalize({"id":hit["id"]},db)["id"],expected)

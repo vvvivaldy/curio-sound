@@ -20,7 +20,7 @@ class LibraryTest(unittest.TestCase):
         cls.click="kit-click-button-soft"
 
     def test_keywords_and_author_sync(self):
-        for phrase in ("мягкий щелчок","soft button click"):
+        for phrase in ("soft click","soft button click"):
             hit=lib.search(self.db,phrase,maximum=.3,limit=1)[0]
             self.assertEqual(hit["id"],self.click)
             self.assertEqual(hit["policy"],"free")
@@ -60,7 +60,7 @@ class LibraryTest(unittest.TestCase):
 
     def test_mcp_pipe(self):
         requests=[("initialize",{"protocolVersion":"2025-11-25"}),("notifications/initialized",{}),
-                  ("tools/list",{}),("tools/call",{"name":"curio_search","arguments":{"query":"дождь","limit":1}}),
+                  ("tools/list",{}),("tools/call",{"name":"curio_search","arguments":{"query":"rain","limit":1}}),
                   ("tools/call",{"name":"curio_cue","arguments":{"id":self.click,"at_ms":200}}),
                   ("server/discover",{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28"}}),
                   ("tools/call",{"name":"curio_info","arguments":{"id":"unknown-id"}})]

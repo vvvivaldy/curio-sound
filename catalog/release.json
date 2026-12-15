@@ -1,30 +1,30 @@
 {
-  "version": "v1.0.0",
+  "version": "v1.0.1",
   "repository": "vvvivaldy/curio-sound",
   "total": 10993,
   "starter": 333,
-  "index": "https://raw.githubusercontent.com/vvvivaldy/curio-sound/v1.0.0/catalog/downloads.jsonl",
-  "index_sha256": "5c51355672bfd160ea54eeb208b026bc5ddafb03281e581f4ce5ba8cbaf7c1e0",
+  "index": "https://raw.githubusercontent.com/vvvivaldy/curio-sound/v1.0.1/catalog/downloads.jsonl",
+  "index_sha256": "9473008089f690d05862cca489c2c28f0ba57d7ac318373d0a5fc798aae79437",
   "packs": {
     "sfx": {
       "file": "curio-sfx.zip",
-      "url": "https://github.com/vvvivaldy/curio-sound/releases/download/v1.0.0/curio-sfx.zip",
-      "bytes": 1577161989,
-      "sha256": "a761ad38e45d7eb38e17b390a6cc751a6685a6071d90c27e039d53d546fd660c",
+      "url": "https://github.com/vvvivaldy/curio-sound/releases/download/v1.0.1/curio-sfx.zip",
+      "bytes": 1577156538,
+      "sha256": "59d1f8a901b3ff71e980f7a78f5cf29336afa37da6a185f9670a33cf131f30a8",
       "count": 9968
     },
     "music-1": {
       "file": "curio-music-1.zip",
-      "url": "https://github.com/vvvivaldy/curio-sound/releases/download/v1.0.0/curio-music-1.zip",
-      "bytes": 1462095111,
-      "sha256": "730dc9a5198f3a09b3f93d4f8b8460cb823a37576240719c6826fc3ce2cf25bc",
+      "url": "https://github.com/vvvivaldy/curio-sound/releases/download/v1.0.1/curio-music-1.zip",
+      "bytes": 1462089660,
+      "sha256": "491e54c8c23083ab1103b33c61037c3dcbd322053dd1fad607575975abe97ba1",
       "count": 353
     },
     "music-2": {
       "file": "curio-music-2.zip",
-      "url": "https://github.com/vvvivaldy/curio-sound/releases/download/v1.0.0/curio-music-2.zip",
-      "bytes": 1462449046,
-      "sha256": "20218b46875a5c9d95073dcd1e7cccae4e9ab5b12e2e46f2c40c1efec34009ad",
+      "url": "https://github.com/vvvivaldy/curio-sound/releases/download/v1.0.1/curio-music-2.zip",
+      "bytes": 1462443595,
+      "sha256": "993c8599a54f91e4c071a03b8d56d71bf6bc84df36d53318b992ef314901a4f2",
       "count": 339
     }
   }

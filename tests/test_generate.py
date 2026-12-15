@@ -22,7 +22,7 @@ SAMPLES = Path("examples/generation")
 @unittest.skipUnless(shutil.which("node"), "CLI generation uses Node.js")
 class GenerationTests(unittest.TestCase):
     def test_keywords_and_safe_failure(self):
-        for prompt in ("тёплый пролёт слева направо 0,85 с", "warm whoosh left to right 850 ms"):
+        for prompt in ("warm whoosh left to right 0.85 seconds", "warm whoosh left to right 850 ms"):
             job = generate.make(prompt, plan=True)["jobs"][0]
             r = job["recipe"]
             self.assertEqual((r["duration_ms"], r["theme"]), (850, "warm"))
@@ -107,8 +107,8 @@ class GenerationTests(unittest.TestCase):
                 self.assertIn("kit-click-button-soft",credits)
 
     def test_mcp_audio_and_recipe(self):
-        requests=[{"prompt":"мягкий щелчок","seed":44},
-                  {"prompt":"мягкий щелчок","seed":44,"audio":True},
+        requests=[{"prompt":"soft click","seed":44},
+                  {"prompt":"soft click","seed":44,"audio":True},
                   {"prompt":"rain 4s","audio":True},
                   {"recipe_json":(SAMPLES/"pay.recipe.json").read_text(),"audio":True}]
         stream="".join(json.dumps(dict(jsonrpc="2.0",id=i,method="tools/call",

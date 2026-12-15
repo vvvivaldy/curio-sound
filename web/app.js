@@ -25,14 +25,14 @@ document.querySelectorAll("[data-icon]").forEach(el=>el.innerHTML=icon(el.datase
 document.querySelectorAll(".filters label").forEach(el=>el.insertAdjacentHTML("beforeend",icon("down",23)));
 const phone=matchMedia("(max-width: 720px)");
 const longPlaceholder=$("query").placeholder;
-function promptSize(){$("query").placeholder=phone.matches?"Найти звук или музыку":longPlaceholder}
+function promptSize(){$("query").placeholder=phone.matches?"Find sounds or music":longPlaceholder}
 phone.addEventListener("change",promptSize);
 promptSize();
-const norm=s=>s.toLowerCase().replaceAll("ё","е").match(/[\p{L}\d]+/gu)||[];
+const norm=s=>s.toLowerCase().match(/[\p{L}\d]+/gu)||[];
 function terms(q){
- return norm(q).filter(k=>!["для","на","из","и","под","с","со","в","по","a","for","of","the","звук","эффект","sound","sfx"].includes(k)).map(k=>{
+ return norm(q).filter(k=>!["a","an","for","of","the","on","in","with","sound","sfx"].includes(k)).map(k=>{
   const variants=new Set([k]);
-  for(const group of words)if(group.some(w=>w===k||(w[0]>="а"&&w.length>=4&&k.startsWith(w))))group.forEach(w=>variants.add(w));
+  for(const group of words)if(group.includes(k))group.forEach(w=>variants.add(w));
   return [k,[...variants]];
  });
 }
@@ -79,14 +79,14 @@ function wave(r){
 function row(r){
  const fav=saved.has(r.id),active=r===current,playing=active&&!audio.paused,name=esc(r.title);
  return `<div class="grid row${active?" active":""}" data-key="${r.id}">
-  <button class="start" data-action="play" aria-label="${playing?"Пауза":"Слушать"} ${name}">${icon(playing?"pause":"play",22)}</button>
-  <button class="name" data-action="info" title="${name} · Подробнее"><strong>${name}</strong><small>${esc(sourceLine(r))}</small></button>
-  <button class="wave" data-action="wave" aria-label="Слушать с выбранного места — ${name}">${wave(r)}</button>
+  <button class="start" data-action="play" aria-label="${playing?"Pause":"Play"} ${name}">${icon(playing?"pause":"play",22)}</button>
+  <button class="name" data-action="info" title="${name} · Details"><strong>${name}</strong><small>${esc(sourceLine(r))}</small></button>
+  <button class="wave" data-action="wave" aria-label="Play from here — ${name}">${wave(r)}</button>
   <span class="cat">${meta.categories[r.cat]}</span><time>${fmt(r.ms)}</time><span class="fmt">${r.fmt.toUpperCase()}</span>
   <div class="actions">
-   <button class="${fav?"saved":""}" data-action="fav" aria-pressed="${fav}" title="Избранное" aria-label="Избранное — ${name}">${icon("heart")}</button>
-   <button data-action="copy" aria-label="Копировать ID — ${name}" title="Копировать ID">${icon("copy",24)}</button>
-   ${r.policy==="free"?`<a href="${r.path}" download="${r.id}.${r.fmt}" title="Скачать" aria-label="Скачать ${name}">${icon("download")}</a>`:`<button data-action="credit" title="Скачать с указанием авторства" aria-label="Скачать с указанием авторства">${icon("download")}</button>`}
+   <button class="${fav?"saved":""}" data-action="fav" aria-pressed="${fav}" title="Favorites" aria-label="Favorites — ${name}">${icon("heart")}</button>
+   <button data-action="copy" aria-label="Copy ID — ${name}" title="Copy ID">${icon("copy",24)}</button>
+   ${r.policy==="free"?`<a href="${r.path}" download="${r.id}.${r.fmt}" title="Download" aria-label="Download ${name}">${icon("download")}</a>`:`<button data-action="credit" title="Download with credits" aria-label="Download with credits">${icon("download")}</button>`}
   </div></div>`;
 }
 const periods=[[0,500],[500,2000],[2000,10000],[10000,60000],[60000,Infinity],[180000,Infinity]];
@@ -101,20 +101,20 @@ function apply(){
   if(r.rank>=0)found.push(r);
  }
  found.sort((a,b)=>order==="abc"?a.title.localeCompare(b.title):order==="short"?a.ms-b.ms:order==="long"?b.ms-a.ms:order==="tempo"?(b.bpm||0)-(a.bpm||0):b.rank-a.rank);
- const n=found.length,s=n%100,k=n%10;
- $("count").textContent=n.toLocaleString("ru-RU")+" "+(s>=11&&s<=14?"звуков":k===1?"звук":k>=2&&k<=4?"звука":"звуков");
+ const n=found.length;
+ $("count").textContent=n.toLocaleString("en-US")+(n===1?" sound":" sounds");
  $("favCount").textContent=saved.size;
  $("favorites").setAttribute("aria-pressed",onlyFav);
  $("rows").innerHTML=found.slice(0,pageSize).map(row).join("");
  $("nextPage").hidden=n<=pageSize;
  $("empty").hidden=!!n;
- $("empty").firstElementChild.textContent=onlyFav&&!saved.size?"Нажмите на сердце рядом со звуком, чтобы сохранить его здесь.":"Совпадений нет. Попробуйте другое слово или измените фильтры.";
+ $("empty").firstElementChild.textContent=onlyFav&&!saved.size?"Click the heart next to a sound to save it here.":"No matches. Try another word or change the filters.";
  if(found.length&&!found.includes(current)&&audio.paused)choose(found[0]);
 }
 function filtersChanged(){pageSize=40;apply()}
 for(const id of ["category","source","duration","rights","sort"])$(id).onchange=filtersChanged;
 $("source").onchange=()=>{
- if($("source").value==="esc"&&$("rights").value==="free")flash("Для ESC-10 выберите «С указанием автора»");
+ if($("source").value==="esc"&&$("rights").value==="free")flash("Select “Credit required” to browse ESC-10.");
  filtersChanged();
 };
 $("query").oninput=()=>{clearTimeout(delay);delay=setTimeout(filtersChanged,95)};
@@ -129,10 +129,10 @@ async function copy(text,button){
   const area=document.createElement("textarea");area.value=text;
   ($("dialog").open?$("details"):document.body).append(area);area.select();
   const ok=document.execCommand("copy");area.remove();
-  if(!ok){window.prompt("Скопируйте текст",text);return}
+  if(!ok){window.prompt("Copy this text",text);return}
  }
- if(button){button.textContent="Скопировано";setTimeout(()=>button.textContent="Скопировать",1600)}
- else flash("Скопировано · "+text);
+ if(button){button.textContent="Copied";setTimeout(()=>button.textContent="Copy",1600)}
+ else flash("Copied · "+text);
 }
 function modal(title,html){
  $("details").innerHTML=`<h2 id="modalName">${esc(title)}</h2>`+html;
@@ -140,22 +140,22 @@ function modal(title,html){
 }
 function details(r){
  const text=`${r.id}\n${r.path}`;
- const stat=`${fmt(r.ms)} · ${r.fmt.toUpperCase()} · ${r.hz/1000} кГц · ${r.ch===1?"моно":r.ch===2?"стерео":r.ch+" кан."} · ${r.peak} dBFS`;
- const cue=r.method.startsWith("author")?"Отметка автора":r.method==="start"?"Начало файла":"Автоматическая оценка";
+ const stat=`${fmt(r.ms)} · ${r.fmt.toUpperCase()} · ${r.hz/1000} kHz · ${r.ch===1?"mono":r.ch===2?"stereo":r.ch+" channels"} · ${r.peak} dBFS`;
+ const cue=r.method.startsWith("author")?"Author sync point":r.method==="start"?"File start":"Estimated sync point";
  modal(r.title,`<p>${esc(sourceLine(r))} · ${r.license}</p><p>${stat}</p>
- <p>${cue} · ${r.sync} мс от начала.${r.bpm?" Темп приблизительный.":""}</p>
+ <p>${cue} · ${r.sync} ms from the start.${r.bpm?" BPM is an estimate.":""}</p>
  ${r.desc?`<p>${esc(r.desc)}</p>`:""}<pre>${esc(text)}</pre>
  ${r.credit?`<p>${esc(r.credit)}</p>`:""}
- <button id="modalCopy" class="pill">${r.credit?"Скопировать титры":"Скопировать путь"}</button>
- <a class="pill" href="${r.path}" download="${r.id}.${r.fmt}">Скачать ${r.fmt.toUpperCase()}</a>`);
+ <button id="modalCopy" class="pill">${r.credit?"Copy credits":"Copy path"}</button>
+ <a class="pill" href="${r.path}" download="${r.id}.${r.fmt}">Download ${r.fmt.toUpperCase()}</a>`);
  $("modalCopy").onclick=e=>copy(r.credit||r.path,e.currentTarget);
 }
 $("help").onclick=()=>{
  const picks=saved.size?[...saved].map(k=>byID.get(k)):[current];
- const text="Используй локальную библиотеку Curio Sound. Прочитай AGENTS.md. Проверь каждый ID командой python3 curio.py info ID. Подбери позиции по sync_ms, сохрани титры и укажи, какие файлы использованы.\n"+picks.map(r=>r.id+" · "+r.title+" · "+r.license).join("\n");
- modal("Curio Sound для ИИ",`<p>Откройте папку curio-sound в Codex или другом агенте с доступом к файлам. Ниже ${saved.size?"ваше избранное":"выбранный звук"} и задание для агента.</p><pre>${esc(text)}</pre>
- <button class="pill" id="modalCopy">Скопировать задание</button><p>Поиск из папки библиотеки</p><pre>python3 curio.py search "мягкий щелчок" --max 0.3 -n 3\npython3 curio.py search --category music --min 60 -n 5</pre>
- <p>Для нового звука нажмите «Создать звук» или передайте агенту описание и файл docs/GENERATION.md. Готовый рецепт JSON можно открыть в генераторе.</p><pre>python3 curio.py make "мягкий щелчок" --variants 3 --out exports/clicks</pre>`);
+ const text="Use the local Curio Sound library. Read AGENTS.md and check each ID with python3 curio.py info ID. Align each sound using sync_ms, preserve the credits and list the files you used.\n"+picks.map(r=>r.id+" · "+r.title+" · "+r.license).join("\n");
+ modal("Curio Sound for AI agents",`<p>Open the curio-sound folder in Codex or another agent with file access. Copy this prompt to use ${saved.size?"your favorites":"the selected sound"}.</p><pre>${esc(text)}</pre>
+ <button class="pill" id="modalCopy">Copy prompt</button><p>Search from the library folder</p><pre>python3 curio.py search "soft click" --max 0.3 -n 3\npython3 curio.py search --category music --min 60 -n 5</pre>
+ <p>Choose “Create sound” or give your agent a brief and docs/GENERATION.md. Open a Curio JSON recipe in the browser to render it again.</p><pre>python3 curio.py make "soft click" --variants 3 --out exports/clicks</pre>`);
  $("modalCopy").onclick=e=>copy(text,e.currentTarget);
 };
 $("current").onclick=()=>details(current);
@@ -164,13 +164,13 @@ $("dialog").addEventListener("click",e=>{if(e.target===$("dialog")){
 }});
 function mark(){
  $("play").innerHTML=icon(audio.paused?"play":"pause",28);
- $("play").setAttribute("aria-label",audio.paused?"Слушать":"Пауза");
+ $("play").setAttribute("aria-label",audio.paused?"Play":"Pause");
  for(const el of document.querySelectorAll(".row.active,.row[data-key='"+current.id+"']")){
   const on=el.dataset.key===current.id, playing=on&&!audio.paused;
   el.classList.toggle("active",on);
   const start=el.querySelector(".start");
   start.innerHTML=icon(playing?"pause":"play",22);
-  start.setAttribute("aria-label",(playing?"Пауза ":"Слушать ")+byID.get(el.dataset.key).title);
+  start.setAttribute("aria-label",(playing?"Pause ":"Play ")+byID.get(el.dataset.key).title);
  }
 }
 function paint(input){input.style.setProperty("--pct",100*input.value/input.max+"%")}
@@ -190,7 +190,7 @@ async function toggle(r,ratio){
  if(!same)choose(r);
  if(ratio!=null)audio.currentTime=Math.max(0,ratio)*r.ms/1000;
  if(same&&!audio.paused&&ratio==null){audio.pause();return}
- try{await audio.play()}catch(err){if(err.name!=="AbortError")flash("Не удалось воспроизвести. Проверьте файл или скачайте оригинал.")}
+ try{await audio.play()}catch(err){if(err.name!=="AbortError")flash("Playback failed. Check the file or download the original.")}
 }
 function advance(dir){
  if(!found.length)return;
@@ -209,7 +209,7 @@ $("rows").onclick=e=>{
   case "info":case "credit":details(r);break;
   case "fav":
    if(saved.has(r.id))saved.delete(r.id);else saved.add(r.id);
-   try{localStorage.setItem("curio-favorites-1",JSON.stringify([...saved]))}catch{flash("Избранное доступно до закрытия страницы")}
+   try{localStorage.setItem("curio-favorites-1",JSON.stringify([...saved]))}catch{flash("Favorites will only be available in this tab")}
    if(onlyFav)apply();
    else{b.classList.toggle("saved",saved.has(r.id));b.setAttribute("aria-pressed",saved.has(r.id));$("favCount").textContent=saved.size}
  }
@@ -218,7 +218,7 @@ $("seek").oninput=e=>{audio.currentTime=e.target.value/1000*(audio.duration||cur
 $("prev").onclick=()=>advance(-1);$("next").onclick=()=>advance(1);$("play").onclick=()=>toggle(current);
 function volume(){
  const silent=audio.muted||!audio.volume;$("mute").innerHTML=icon(silent?"muted":"volume");
- $("mute").setAttribute("aria-label",silent?"Включить звук":"Выключить звук");
+ $("mute").setAttribute("aria-label",silent?"Unmute":"Mute");
  $("volume").value=silent?0:audio.volume*100;paint($("volume"));
 }
 $("mute").onclick=()=>{if(!audio.volume){audio.volume=.65;audio.muted=false}else audio.muted=!audio.muted;volume()};
@@ -226,7 +226,7 @@ $("volume").oninput=e=>{audio.muted=false;audio.volume=e.target.value/100;volume
 audio.volume=.65;volume();
 for(const name of ["play","pause","ended"])audio.addEventListener(name,mark);
 audio.ontimeupdate=progress;audio.onended=progress;
-audio.onerror=()=>flash("Файл недоступен. Проверьте папку библиотеки и формат.");
+audio.onerror=()=>flash("File unavailable. Check the library folder and file format.");
 window.addEventListener("keydown",e=>{
  if($("dialog").open||e.altKey||e.ctrlKey||e.metaKey||e.target.matches("input,select,textarea"))return;
  if(e.key==="/"){e.preventDefault();$("query").focus()}

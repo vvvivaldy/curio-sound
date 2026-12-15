@@ -12,7 +12,7 @@ On Windows use `py -3.12` instead of `python3`. You can also download the [proje
 
 ## Use it
 
-Open `index.html` locally. Search in English or Russian. Click the play button to audition a cue. Browse by category or source, save favorites and copy real IDs. The browser synth works immediately. A plain Git clone contains 333 recordings including 12 music tracks. The full install has 10,993 recordings including 741 music tracks.
+Open `index.html` locally. Search in English. Click the play button to audition a cue. Browse by category or source, save favorites and copy real IDs. The browser synth works immediately. A plain Git clone contains 333 recordings including 12 music tracks. The full install has 10,993 recordings including 741 music tracks.
 
 ```sh
 python3 curio.py check --full
@@ -25,6 +25,6 @@ For timeline rendering install FFmpeg separately. To use the browser synth throu
 
 ## Public downloads for AI agents
 
-- [GitHub release](https://github.com/vvvivaldy/curio-sound/releases/tag/v1.0.0) with all three packs, [pack manifest](../catalog/release.json) and [file index](https://raw.githubusercontent.com/vvvivaldy/curio-sound/v1.0.0/catalog/downloads.jsonl). Each JSON line contains an ID, title, source, path, license, policy, byte count, SHA-256 and URL. The URL is a direct file for `pack=git`. For ZIP members request bytes `offset` through `offset + bytes - 1` inclusive. Verify the SHA-256 before use.
+- [GitHub release](https://github.com/vvvivaldy/curio-sound/releases/tag/v1.0.1) with all three packs, [pack manifest](../catalog/release.json) and [file index](https://raw.githubusercontent.com/vvvivaldy/curio-sound/v1.0.1/catalog/downloads.jsonl). Each JSON line contains an ID, title, source, path, license, policy, byte count, SHA-256 and URL. The URL is a direct file for `pack=git`. For ZIP members request bytes `offset` through `offset + bytes - 1` inclusive. Verify the SHA-256 before use.
 - [Agent workflow](../AGENTS.md). Local clients can start `python3 curio.py mcp` over stdio. The MCP server does not download files.
 - [Credits and third-party licenses](../THIRD_PARTY.md). Use `--policy credit` to include attribution-required recordings, and keep their credits when exporting. The MIT license covers original software.

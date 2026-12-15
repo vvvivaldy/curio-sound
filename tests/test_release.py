@@ -35,7 +35,7 @@ class ReleaseTests(unittest.TestCase):
 
     def test_mcp_find_before_install(self):
         with patch("library.exists",return_value=False):
-            args = {"query":"шаги по гравию","release":True,"limit":1}
+            args = {"query":"footsteps on gravel","release":True,"limit":1}
             result = agent.call(self.db,"curio_search",args)["sounds"][0]
             self.assertEqual(result["id"],"ear-design-step-gravel")
             self.assertFalse(result["available"])

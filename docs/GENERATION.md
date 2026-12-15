@@ -1,64 +1,58 @@
-# Генерация звуков в Curio Sound
+# Create sounds in the browser or CLI
 
-Для Astra и других ассистентов, которым нужны все возможности синтеза без прослушивания, начните с [оригинального Earshot](EARSHOT.md). У него собственный формат рецептов. Ниже описаны 27 типов звука браузерного движка Curio.
+The browser synth provides 27 sound types and editable Curio v1 recipes. For Foley, larger sets, resynthesis and native Earshot recipes, see [Earshot](EARSHOT.md). Neither engine needs a listening model.
 
-**Отдельная ИИ-модель не нужна.** Откройте [проигрыватель](../index.html), нажмите **Создать звук** и введите «тёплый пролёт слева направо 850 мс». Нажмите **Создать 3 варианта**, сравните их и скачайте WAV. Кнопка **Сохранить рецепт JSON** сохраняет параметры выбранного варианта. Через **Открыть рецепт** можно снова получить этот звук.
+## Create and compare takes
 
-Генератор работает на устройстве. Ему не нужны регистрация, сторонний сервис, микрофон или интернет. Если ваш ИИ работает в облаке, у него собственные условия обработки запросов. Сам Curio никуда не отправляет звук и описание.
+Open [index.html](../index.html) locally, choose **Create sound** and enter **warm whoosh left to right 850 ms**. Click **Generate 3 takes**, compare them and download a WAV. Choose **Save JSON recipe** to preserve the settings. **Open recipe** renders a saved Curio v1 recipe again.
 
-## Что делает ассистент
+Synthesis runs on the device. It needs no account, network or microphone. If you send a brief or an audio file to an external AI service, the service's own data practices apply.
 
-Астра 6.3, Codex, Claude и другие помощники с доступом к проекту могут перевести описание в параметры, запустить синтез и вставить результат в монтаж. Чату без доступа к файлам можно передать [схему](../examples/recipe.schema.json) и один пример, попросить вернуть **только JSON рецепта** и открыть этот JSON в проигрывателе.
+For an AI assistant with access to the project, ask for a sound, a duration, a tone and a few variants. Have the assistant keep the selected seed, WAV, recipe and measurements. Without tools, give the assistant the [recipe schema](../examples/recipe.schema.json) and an example. Request just the JSON object and load it in the browser.
 
-> Сделай звук завершения оплаты для приложения. Без голоса. Нужен мягкий щелчок в начале и короткое восходящее подтверждение через 150 мс. Всего 820 мс, пик −8 dBFS. Используй Curio Sound, сохрани WAV, рецепт и точку синхронизации. Если слышишь аудио, сравни три варианта в контексте. Если доступны только измерения, укажи это.
+## Editable examples
 
-Для реалистичной записи, например шагов на гравии, поищите `python3 curio.py search "step gravel" -n 3`. Синтез удобен для новых акцентов, коротких музыкальных фраз, интерфейсов, ритма и управляемой длительности. Если нужны оба подхода, используйте `mix`. Для конкретного голоса или полного музыкального трека выбирайте подходящий исходный материал в библиотеке.
-
-## Четыре готовых рецепта
-
-| Пример | Что можно поменять | Файлы |
+| Cue | What to try | Files |
 | --- | --- | --- |
-| Заставка Curio, 2,04 с | Пять слоёв. Объект появляется на 530 мс. Сдвиньте пролёт или уберите искры последнего слоя | [Слушать](../examples/generation/curio.wav) · [Рецепт](../examples/generation/curio.recipe.json) |
-| Оплата, 820 мс | Щелчок, подтверждение и тихий звон. Уменьшите `brightness` или выберите `warm` для более мягкой атаки | [Слушать](../examples/generation/pay.wav) · [Рецепт](../examples/generation/pay.recipe.json) |
-| Счётчик, 910 мс | Шесть щелчков через 90 мс. Измените `count` и `gap_ms` под смену цифр | [Слушать](../examples/generation/count.wav) · [Рецепт](../examples/generation/count.recipe.json) |
-| Побережье, 5,2 с | Прибой слева, ветер справа, тихий дождь. Уменьшите `gain_db` у дождя. Включено повторение | [Слушать](../examples/generation/coast.wav) · [Рецепт](../examples/generation/coast.recipe.json) |
+| Curio intro, 2.04 s | Five layers meet around the reveal at 530 ms. Move the whoosh or mute the final sparkle. | [WAV](../examples/generation/curio.wav) · [Recipe](../examples/generation/curio.recipe.json) |
+| Payment, 820 ms | A click, a confirmation and a quiet ring. Lower the brightness or choose the warm theme. | [WAV](../examples/generation/pay.wav) · [Recipe](../examples/generation/pay.recipe.json) |
+| Counter, 910 ms | Six ticks spaced 90 ms apart. Adjust `count` and `gap_ms` to match the numbers. | [WAV](../examples/generation/count.wav) · [Recipe](../examples/generation/count.recipe.json) |
+| Coast, 5.2 s | Surf on the left, wind on the right and light rain. Lower the rain layer's `gain_db`. Looping is enabled. | [WAV](../examples/generation/coast.wav) · [Recipe](../examples/generation/coast.recipe.json) |
 
-## Команды
+## Command line
 
-Для запуска из терминала нужны Python 3.11+ и Node.js 18+. Дополнительные пакеты npm или pip для синтеза не нужны. В браузере тот же код запускается без Python и Node.js. Используйте свежие имена файлов и папок.
+Use Python 3.11+ and Node.js 18+. The browser and CLI share [the same renderer](../web/synth.js). The synth needs no additional npm or pip packages.
 
 ```sh
 python3 curio.py make --list
-python3 curio.py make "мягкий щелчок 85 мс" --plan
-python3 curio.py make "мягкий щелчок 85 мс" --seed 42 --variants 3 --out exports/clicks
+python3 curio.py make "soft click 85 ms" --plan
+python3 curio.py make "soft click 85 ms" --seed 42 --variants 3 --out exports/clicks
 python3 curio.py make "warm whoosh left to right 0.85 s" --seed 20 --out exports/slide.wav
 python3 curio.py make --set ui --theme warm --seed 19 --out exports/app
 python3 curio.py make --preset rain --duration-ms 5200 --loop --out exports/rain.wav
 python3 curio.py make --recipe examples/generation/pay.recipe.json --out exports/payment.wav
 ```
 
-- `--plan` показывает настройки до рендера. Для проигрывателя берите объект `jobs[0].recipe`. Файлы `*.recipe.json` уже содержат этот объект.
-- `--variants` даёт от 1 до 8 вариантов с последовательными значениями `seed`. Удерживайте `seed` при настройке высоты или яркости, чтобы сравнить именно это изменение. В интерфейсе повторная генерация той же фразы даёт следующие три номера.
-- `--set ui` создаёт шесть сигналов интерфейса. Есть также `game`, `motion` и `beats`. Для единого характера оставьте одну тему на весь набор. В сумме за вызов можно создать до 60 секунд аудио.
-- Для одного звука укажите путь `.wav` или папку, для нескольких — папку. Результат включает стерео WAV 48 кГц, 24 бита, рецепт и `*.report.json` с SHA‑256, пиком, RMS и точкой синхронизации. Сохраните WAV, если нужна точная копия между разными версиями движка. Новые файлы занимают место в указанной папке и автоматически не добавляются к основному каталогу.
+- `--plan` returns the settings before rendering. To load the result in the browser, save `jobs[0].recipe` as JSON. Files named `*.recipe.json` already contain that object.
+- `--variants` creates 1–8 takes with consecutive seeds. Keep the seed fixed when comparing a change in pitch or brightness. Regenerating the same browser prompt advances to the next three seeds.
+- `--set ui` creates six interface cues. Other sets include `game`, `motion` and `beats`. Choose one theme for a consistent family of sounds.
+- Use a new WAV path for a single sound or an empty directory for several. Each result includes a stereo 48 kHz, 24-bit WAV, a recipe and a `*.report.json` file. The total output per request is limited to 60 seconds.
 
-## Как описывать звук
+## Describe one event
 
-Описание обрабатывает словарь русских и английских ключевых слов. Сначала назовите один звук, потом тембр, движение и длину. «Мягкий щелчок 80 мс», «стеклянный звон», «короткий пролёт справа налево», «низкий удар 0,6 с», «зацикленный дождь 4 с». Числа без единиц в строке запроса не задают время. Используйте `--preset` или список «Тип» для точного выбора.
+Name the action first. Then give the tone, direction and length. Try **soft click 80 ms**, **glass chime**, **deep impact** or **looping rain 3 s**. The parser chooses the first recognized event. Check `other_matches` for additional matches. Unrecognized modifiers may have no effect. Use `--preset` for an explicit choice.
 
-Если в запросе несколько событий, генератор выбирает первое совпадение. `other_matches` показывает остальные распознанные типы. Для последовательности и точного управления используйте слои. Неизвестные прилагательные могут остаться без эффекта. При отсутствии распознанного события генератор выдаст подсказку. Сверяйте результат разбора с замыслом.
-
-| Область | Идентификаторы |
+| Family | Preset IDs |
 | --- | --- |
-| Интерфейс | `click`, `toggle`, `typing`, `notify`, `success`, `error`, `pop` |
-| Игра и заставки | `coin`, `jump`, `magic`, `bell`, `logo` |
-| Движение | `whoosh`, `riser`, `bass`, `impact`, `glitch` |
-| Предметы и ритм | `shutter`, `knock`, `drop`, `kick`, `snare`, `hat` |
-| Фон с возможностью петли | `rain`, `wind`, `surf`, `drone` |
+| Interface | `click`, `toggle`, `typing`, `notify`, `success`, `error`, `pop` |
+| Games and branding | `coin`, `jump`, `magic`, `bell`, `logo` |
+| Motion | `whoosh`, `riser`, `bass`, `impact`, `glitch` |
+| Foley and percussion | `shutter`, `knock`, `drop`, `kick`, `snare`, `hat` |
+| Loopable backgrounds | `rain`, `wind`, `surf`, `drone` |
 
-## Собрать звук из слоёв
+## Build a layered sound
 
-Пример описывает короткое движение в стерео и мягкий акцент при остановке. Оба времени отсчитываются от начала WAV.
+This recipe moves a sound across the stereo field and accents the stop. Times start at the beginning of the WAV.
 
 ```json
 {
@@ -75,29 +69,25 @@ python3 curio.py make --recipe examples/generation/pay.recipe.json --out exports
 }
 ```
 
-**Общие поля.** Укажите `version: 1`, целое `duration_ms` от 20 до 12 000 и `layers` из 1–12 слоёв. Выберите тему `clean`, `warm`, `glass`, `wood`, `arcade` или `cinema`. Тема задаёт окраску, высоту, затухание и отражения. `seed` от 0 до 2 147 483 647 отвечает за вариации. `peak_dbfs` от −48 до −1 регулирует пик всей суммы. `sync_ms` задаёт точку встречи с кадром. Без него берётся оценка по началу или пику, для фона — ноль.
+Set `version` to 1, `duration_ms` to an integer from 20 to 12,000 and `layers` to an array of 1–12 entries. Themes are `clean`, `warm`, `glass`, `wood`, `arcade` and `cinema`. Choose a sample peak between −48 and −1 dBFS and a seed from 0 to 2,147,483,647.
 
-**Слой.** Обязателен `preset`. `at_ms` задаёт время начала, `duration_ms` — длину одного повтора. `pitch` от −24 до +12 меняет высоту в полутонах. `brightness` от −1 до +1 меняет яркость. `gain_db` от −48 до +12 меняет уровень слоя относительно остальных перед общей нормализацией. `pan` от −1 до +1 указывает положение от левого до правого канала, пара значений задаёт движение. `reverse: true` разворачивает слой. При `count` от 2 до 32 задайте `gap_ms` от 10 мс между началами. Каждый повтор получает собственную вариацию. Все повторы должны уместиться в файле. Суммарная длительность слоёв с повторами ограничена 48 секундами.
+Each layer needs a `preset`. Place it with `at_ms` and set the duration of one repetition with `duration_ms`. Use `pitch` from −24 to +12 semitones, `brightness` from −1 to 1, `gain_db` from −48 to +12 and `reverse` for backward playback. A single `pan` value fixes the position. Two values move it from the first position to the second, between −1 and 1.
 
-**Петля.** Добавьте `loop: true` для фоновых типов длиной от 400 мс. Слои должны занимать всю длину с неизменной панорамой. Генератор продолжает сигнал за пределы файла и плавно совмещает конец с началом. В браузере петля проигрывается непрерывно. В монтажной программе включите повтор клипа и проверьте стык.
+Use `count` for up to 32 repetitions and `gap_ms` for the distance between starts, at least 10 ms for multiple repetitions. Each layer and all its repeats must fit the file. The combined duration of all layers and repeats is limited to 48 seconds.
 
-## Поставить в монтаж
+For a background of at least 400 ms, set `loop` to `true`. Each layer must be a loopable background spanning the entire file with a fixed pan. Listen across the seam after import into the destination editor.
+
+## Mix and verify
 
 ```sh
 python3 curio.py mix examples/generation/intro.timeline.json --generated examples/generation --plan
-python3 curio.py mix examples/generation/intro.timeline.json --generated examples/generation --out exports/intro.wav
+python3 curio.py mix examples/generation/intro.timeline.json --generated examples/generation --out exports/intro-mix.wav
 ```
 
-[Пример монтажа](../examples/generation/intro.timeline.json) совмещает готовый щелчок из SFX Kit с двумя новыми звуками. Дайте каждому событию `id` из ответа `make` и `at_ms` нужного кадра. Идентификатор `gen-…` вычисляется по хешу WAV. Для него команда `mix --generated ПАПКА` проверяет соседние WAV, рецепт и отчёт повторным синтезом. В обычном `search` эти ID не появляются. Для WAV из браузера сначала воссоздайте комплект через `make --recipe`. `mix` вычитает `sync_ms` самостоятельно. Для рендера микса потребуется FFmpeg.
+Use the `gen-` IDs from the reports in your [timeline](../examples/timeline.schema.json). Keep each WAV next to its recipe and report. The mixer rerenders requested sounds and verifies their hashes. Use a new ID after editing a recipe. The browser synth and Earshot have different recipe formats.
 
-## Проверить перед выдачей
+Check the final duration, sample peak, sync point, silence, abrupt endings and loop seam. Set `sync_ms` in the recipe or event when the action needs an explicit anchor. Only describe a sound as heard after listening to the audio.
 
-1. Сверьте выбранный тип, ограничения и продолжительность. Проверьте атаку, окончание, стык петли и разборчивость голоса в сцене. На повторяющихся действиях чередуйте варианты в одной теме.
-2. Если слышен слишком резкий щелчок, уменьшите `brightness`. Если один слой маскирует второй, уменьшите его `gain_db`. Если громко всё, снизьте общий `peak_dbfs`. Сравнивайте версии на одинаковой громкости.
-3. Проверьте расчёт времени в `mix --plan`. Если акцент приходится на другую часть фразы, укажите `sync_ms` в рецепте или в событии. Сохраните рецепт, WAV и краткое описание выбора. Численные измерения не подтверждают субъективное впечатление или сходство с реальной записью.
+## Design references
 
-## Связь с Earshot
-
-Из [навыка Earshot](https://github.com/Leonxlnx/earshot/blob/7a7f7c5c70d4a763a1eca4b3666af7c77e313f97/skills/earshot/SKILL.md) и [руководства по синтезу](https://github.com/Leonxlnx/earshot/blob/7a7f7c5c70d4a763a1eca4b3666af7c77e313f97/docs/MAKE.md) перенесены приёмы работы с описаниями, семействами сигналов, вариантами, слоями и контролем качества. В браузере используется собственный [движок на JavaScript](../web/synth.js). Он рассчитывает сигнал из осцилляторов, фильтрованного шума, огибающих и коротких отражений. Входные рецепты Curio имеют свою схему в миллисекундах.
-
-В комплект включён и сам [Earshot](EARSHOT.md). Он доступен из терминала и через MCP. В каталоге есть 1 273 готовых рендера, доступных через `search --source earshot`. Для новой вариации используйте `python3 curio.py earshot take --id ID --seed 19 --out NEW.wav`. Модели прослушивания отключены. Для пересборки исторических файлов коллекции есть [отдельный инструмент](../tools/render_earshot.py).
+Curio adapts techniques for prompt writing, sound families, variants, layering and quality checks from the [Earshot skill](https://github.com/Leonxlnx/earshot/blob/7a7f7c5c70d4a763a1eca4b3666af7c77e313f97/skills/earshot/SKILL.md) and [synthesis guide](https://github.com/Leonxlnx/earshot/blob/7a7f7c5c70d4a763a1eca4b3666af7c77e313f97/docs/MAKE.md). Curio v1 uses oscillators, filtered noise, envelopes and reflections. For the original Earshot engine see [native synthesis](EARSHOT.md).

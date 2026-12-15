@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>Curio Sound · Библиотека звуков</title>
+  <title>Curio Sound · Sound library</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="web/style.css">
   <script defer src="web/data.js"></script>
@@ -16,42 +16,42 @@
 <body>
   <header><nav class="wrap">
     <strong class="brand"><svg width="36" height="28" viewBox="0 0 36 28" aria-hidden="true"><path stroke="currentColor" stroke-width="3.3" d="M3 25V16M10.5 25V6M18 25V11M25.5 25V1M33 25V14"/></svg>Curio Sound</strong>
-    <button id="createSound" aria-label="Создать звук"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span>Создать<span class="long"> звук</span></span></button>
-    <button id="favorites" aria-pressed="false" aria-label="Избранное"><span data-icon="heart"></span><span class="long">Избранное</span><b id="favCount">0</b></button>
+    <button id="createSound" aria-label="Create sound"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span>Create<span class="long"> sound</span></span></button>
+    <button id="favorites" aria-pressed="false" aria-label="Favorites"><span data-icon="heart"></span><span class="long">Favorites</span><b id="favCount">0</b></button>
     <i class="line"></i>
-    <button id="help"><span data-icon="book"></span>Для ИИ</button>
+    <button id="help"><span data-icon="book"></span>AI guide</button>
   </nav></header>
   <main class="wrap">
-    <h1>Библиотека звуков <small id="count" aria-live="polite"></small></h1>
-    <label class="search"><span data-icon="search"></span><input id="query" type="search" aria-label="Поиск" placeholder="Найти звук, например мягкий щелчок или дождь" autocomplete="off"><kbd>/</kbd></label>
+    <h1>Sound library <small id="count" aria-live="polite"></small></h1>
+    <label class="search"><span data-icon="search"></span><input id="query" type="search" aria-label="Search" placeholder="Search for a sound, like a soft click or rain" autocomplete="off"><kbd>/</kbd></label>
     <div class="filters">
-      <label><select id="category" aria-label="Категория"><option value="">Все категории</option><option value="music">Музыка</option></select></label>
-      <label><select id="source" aria-label="Источник"><option value="">Все источники</option></select></label>
-      <label><select id="duration" aria-label="Длительность"><option value="">Длительность</option><option value="0">До 0,5 с</option><option value="1">0,5–2 с</option><option value="2">2–10 с</option><option value="3">10–60 с</option><option value="4">От 1 мин</option><option value="5">От 3 мин</option></select></label>
-      <label><select id="rights" aria-label="Лицензия"><option value="free">Без атрибуции</option><option value="credit">С указанием автора</option><option value="">Все локальные</option></select></label>
-      <label class="sort"><span data-icon="sort"></span><select id="sort" aria-label="Сортировка"><option value="default">Рекомендуемые</option><option value="abc">По названию</option><option value="short">Сначала короткие</option><option value="long">Сначала длинные</option><option value="tempo">Сначала быстрые</option></select></label>
+      <label><select id="category" aria-label="Category"><option value="">All categories</option><option value="music">Music</option></select></label>
+      <label><select id="source" aria-label="Source"><option value="">All sources</option></select></label>
+      <label><select id="duration" aria-label="Duration"><option value="">Duration</option><option value="0">Under 0.5 s</option><option value="1">0.5–2 s</option><option value="2">2–10 s</option><option value="3">10–60 s</option><option value="4">1 min or more</option><option value="5">3 min or more</option></select></label>
+      <label><select id="rights" aria-label="License"><option value="free">No credit needed</option><option value="credit">Credit required</option><option value="">All local files</option></select></label>
+      <label class="sort"><span data-icon="sort"></span><select id="sort" aria-label="Sort by"><option value="default">Recommended</option><option value="abc">Title A–Z</option><option value="short">Shortest first</option><option value="long">Longest first</option><option value="tempo">Highest BPM</option></select></label>
     </div>
     <div class="table">
-      <div class="grid heads"><span></span><span>Название</span><span class="wave">Форма волны</span><span class="cat">Категория</span><span>Время</span><span class="fmt">Формат</span></div>
+      <div class="grid heads"><span></span><span>Title</span><span class="wave">Waveform</span><span class="cat">Category</span><span>Time</span><span class="fmt">Format</span></div>
       <div id="rows"></div>
-      <div id="empty" hidden><p></p><button class="pill" id="reset">Сбросить фильтры</button></div>
-      <button id="nextPage" class="pill" hidden>Показать ещё</button>
+      <div id="empty" hidden><p></p><button class="pill" id="reset">Clear filters</button></div>
+      <button id="nextPage" class="pill" hidden>Show more</button>
     </div>
   </main>
   <footer>
     <div class="player wrap">
-      <button class="name" id="current" aria-label="Сведения о выбранном звуке"><strong></strong><small></small></button>
+      <button class="name" id="current" aria-label="Selected sound details"><strong></strong><small></small></button>
       <div class="transport">
-        <button id="prev" aria-label="Предыдущий"><span data-icon="prev"></span></button>
-        <button id="play" aria-label="Слушать"></button>
-        <button id="next" aria-label="Следующий"><span data-icon="next"></span></button>
+        <button id="prev" aria-label="Previous"><span data-icon="prev"></span></button>
+        <button id="play" aria-label="Play"></button>
+        <button id="next" aria-label="Next"><span data-icon="next"></span></button>
       </div>
-      <div class="progress"><time id="elapsed">00:00.00</time><input type="range" min="0" max="1000" value="0" id="seek" aria-label="Позиция"><time id="total"></time></div>
-      <div class="volume"><button id="mute" aria-label="Выключить звук"></button><input id="volume" type="range" aria-label="Громкость" min="0" max="100" value="65"></div>
+      <div class="progress"><time id="elapsed">00:00.00</time><input type="range" min="0" max="1000" value="0" id="seek" aria-label="Playback position"><time id="total"></time></div>
+      <div class="volume"><button id="mute" aria-label="Mute"></button><input id="volume" type="range" aria-label="Volume" min="0" max="100" value="65"></div>
     </div>
   </footer>
   <audio id="audio" preload="metadata"></audio>
   <div id="notice" role="status" hidden></div>
-  <dialog id="dialog" aria-labelledby="modalName"><form method="dialog"><button aria-label="Закрыть" data-icon="close"></button></form><section id="details"></section></dialog>
+  <dialog id="dialog" aria-labelledby="modalName"><form method="dialog"><button aria-label="Close" data-icon="close"></button></form><section id="details"></section></dialog>
 </body>
 </html>

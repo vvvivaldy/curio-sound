@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 import library
 
-VERSION = "v1.0.0"
+VERSION = "v1.0.1"
 REPO = "vvvivaldy/curio-sound"
 BASE = f"https://github.com/{REPO}/releases/download/{VERSION}/"
 RAW = f"https://raw.githubusercontent.com/{REPO}/{VERSION}/"

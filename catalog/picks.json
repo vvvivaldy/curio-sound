@@ -1,5 +1,5 @@
 {
- "Интерфейс и приложение": [
+ "Apps and interfaces": [
   {
    "id": "kit-click-button-soft",
    "title": "Click Button Soft",
@@ -81,7 +81,7 @@
    "path": "offline/sounds/ui/sfx-424f5a9b2dff04.mp3"
   }
  ],
- "Монтаж и титры": [
+ "Editing and titles": [
   {
    "id": "kit-whoosh-fast-soft",
    "title": "Whoosh Fast Soft",
@@ -195,7 +195,7 @@
    "path": "sounds/transition/kit-move-zoom-in.wav"
   }
  ],
- "Предметы и движение": [
+ "Foley and movement": [
   {
    "id": "kit-writing-pen-write",
    "title": "Writing Pen Write",
@@ -261,7 +261,7 @@
    "path": "offline/sounds/voice/ear-design-applause-audience.flac"
   }
  ],
- "Фон и природа": [
+ "Ambience and nature": [
   {
    "id": "ear-design-room-tone-quiet",
    "title": "Room Tone Quiet",
@@ -343,7 +343,7 @@
    "path": "offline/sounds/nature/esc-1-17367-a-10.flac"
   }
  ],
- "Игра": [
+ "Games": [
   {
    "id": "sfx-b95da856af5143",
    "title": "Click 8Bit",
@@ -393,7 +393,7 @@
    "path": "offline/sounds/ui/sfx-72a2271c9d6f14.flac"
   }
  ],
- "Музыка": [
+ "Music": [
   {
    "id": "saf-9173c0a8db750bfd",
    "title": "Lovely Piano Song",

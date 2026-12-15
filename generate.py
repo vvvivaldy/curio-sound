@@ -55,7 +55,7 @@ def run(request):
 
 def arguments(subs):
     p = subs.add_parser("make", help="Synthesize local WAVs from a brief, preset, set or recipe")
-    p.add_argument("prompt", nargs="?", default="", help="Brief in Russian or English")
+    p.add_argument("prompt", nargs="?", default="", help="Brief in English")
     select = p.add_mutually_exclusive_group()
     select.add_argument("--list", action="store_true", help="List presets, keywords, themes and sets")
     select.add_argument("--preset")
