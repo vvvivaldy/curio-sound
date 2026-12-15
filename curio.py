@@ -22,6 +22,9 @@ def main():
     subs = parser.add_subparsers(dest="command", required=True)
     generate.arguments(subs)
     subs.add_parser("earshot", help="Native Earshot synthesizer, bank, recipes, kits and resynthesis")
+    install = subs.add_parser("install",help="Recommended first step: download and verify all audio and set up Earshot")
+    install.add_argument("--audio-only",action="store_true",help="Skip Earshot setup")
+    install.add_argument("--from-dir",type=Path,help="Use pre-downloaded GitHub release ZIPs")
     subs.add_parser("stats")
     check = subs.add_parser("check",help="Verify all present files, require starter or full set")
     check.add_argument("--full",action="store_true")
@@ -32,11 +35,12 @@ def main():
     find.add_argument("--min",dest="minimum",type=float,help="Seconds")
     find.add_argument("--max",dest="maximum",type=float,help="Seconds")
     find.add_argument("-n","--limit",type=int,default=8)
+    find.add_argument("--release", action="store_true",help="Search the complete public release including files not yet installed")
     find.add_argument("--catalog",action="store_true",help="Include reference-only and remote results")
     find.add_argument("--policy",choices=lib.ACCESS,default="free")
     info = subs.add_parser("info")
     info.add_argument("id")
-    fetch = subs.add_parser("fetch",help="Download a single eligible music track and verify it")
+    fetch = subs.add_parser("fetch",help="Download one published sound or eligible music track and verify it")
     fetch.add_argument("id")
     export = subs.add_parser("export")
     export.add_argument("keys",nargs="+")
@@ -59,6 +63,10 @@ def main():
         print(json.dumps(generate.make(**args),ensure_ascii=False,indent=2))
         return
     db=lib.read()
+    if command=="install":
+        import packs
+        print(json.dumps(packs.install(db,**args),indent=2))
+        return
     if command=="serve":
         from server import serve
         return serve(db,args["port"])
@@ -74,9 +82,16 @@ def main():
     elif command=="info":
         result=lib.info(db,args["id"])
     elif command=="fetch":
-        track=music.record(args["id"])
-        lib.allow(track,args["policy"])
-        path=music.fetch(track)
+        import packs
+        key=args["id"]
+        if key in packs.index():
+            track=lib.lookup(db,key)
+            lib.allow(track,args["policy"])
+            path=packs.fetch(key)
+        else:
+            track=music.record(key)
+            lib.allow(track,args["policy"])
+            path=music.fetch(track)
         result={"file":str(path),"license":track["license"],"credit":track.get("credit"),"verified":True}
     elif command=="export":
         result=lib.export(db,**args)

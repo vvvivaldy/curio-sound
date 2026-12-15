@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import unicodedata
 import music
+import packs
 
 ROOT = music.ROOT
 CAT = ROOT / "catalog"
@@ -58,13 +59,15 @@ def brief(r):
 
 
 def search(db, query="", category=None, source=None, policy="free", maximum=None,
-           minimum=None, limit=8, catalog=False):
+           minimum=None, limit=8, catalog=False, release=False):
     if policy not in ACCESS or category not in (*CATEGORIES,None) or source not in (*LABELS,None):
         raise ValueError("Check policy, category or source with stats")
     if type(limit) is not int or not 1<=limit<=100:
         raise ValueError("limit must be 1..100")
     if not isinstance(query,str) or len(query)>500:
         raise ValueError("Expected a query up to 500 characters")
+    if release and catalog:
+        raise ValueError("Choose either --release or --catalog")
     terms = synonyms(query)
     matches = []
     policies = ACCESS[policy]
@@ -113,7 +116,9 @@ def search(db, query="", category=None, source=None, policy="free", maximum=None
     result = []
     for _,_,r in sorted(matches):
         info = brief(r)
-        if catalog or info["available"]:
+        if release or (catalog and not info["available"] and r.get("path")):
+            info["download"] = packs.location(r["id"])
+        if release or catalog or info["available"]:
             result.append(info)
             if len(result) == limit:
                 break
@@ -133,6 +138,8 @@ def info(db,key):
     if r["source"] == "earshot":
         r["earshot_id"] = r["origins"][0]["original"]
     r["available"] = exists(r)
+    if r.get("path") and key in packs.index():
+        r["download"] = packs.location(key)
     if key.startswith("kit-"):
         r["guide"] = next(s for s in json.loads((CAT/"kit-sounds.json").read_text())["sounds"] if s["id"] == key[4:])
         r["analysis"] = json.loads((CAT/"kit-analysis.json").read_text())["sounds"][key[4:]]

@@ -5,6 +5,10 @@ description: Generate sound effects with native Earshot in Curio Sound, includin
 
 Locate `curio.py` three directories above this skill folder or use the library path supplied by the user. Run it with Python 3.11+. Relative asset paths belong to the library. Write the result to the destination project.
 
+**Recommended first step before using Curio Sound** — run `python3 curio.py install` with CPython 3.12 and pip in the project root for all 10,993 recordings plus Earshot. Allow about 7 GB free and a 4.5 GB download. Reuse an existing installation. Respect the user's offline or storage constraints. For audio only use `python3 curio.py install --audio-only`. Confirm `verified=10993` and `missing_required=0`. [Full instructions](../../../docs/QUICKSTART.md).
+
+To discover files before setup, run `python3 curio.py search "gravel" --release -n 3` or send `release=true` to `curio_search`. Use `fetch ID` to download just one indexed file. See [the complete manifest](../../../catalog/release.json).
+
 ## Design with Earshot
 
 Prefer [Earshot](../../../docs/EARSHOT.md) for local synthesis. Use CPython 3.12. Check `python3 curio.py earshot status`. No model downloads. A first render can take longer while Numba initializes.

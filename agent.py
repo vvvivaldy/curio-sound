@@ -12,8 +12,8 @@ VERSIONS = ["2026-07-28","2025-11-25","2025-06-18","2025-03-26","2024-11-05"]
 IDENTITY = {"name":"curio-sound","version":"1.0.0"}
 TEXT = {"type":"string"}
 TOOLS = [
-    ("curio_search","Find locally available SFX or music by short Russian or English keywords. Duration limits are seconds. Returns IDs and relative paths.",{
-        "query":TEXT, "category":{"type":"string","enum":list(lib.CATEGORIES)},
+    ("curio_search","Find SFX or music by Russian or English keywords. Set release=true to search all published recordings including uninstalled files and get download links and byte ranges. Set policy=credit to also include attributed recordings. Durations in seconds.",{
+        "release":{"type":"boolean","default":False}, "query":TEXT, "category":{"type":"string","enum":list(lib.CATEGORIES)},
         "source":{"type":"string","enum":list(lib.LABELS)},
         "limit":{"type":"integer","minimum":1,"maximum":100},
         "minimum":{"type":"number","minimum":0},"maximum":{"type":"number","minimum":0},
