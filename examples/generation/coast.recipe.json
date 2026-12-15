@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "duration_ms": 5200,
+  "theme": "clean",
+  "seed": 23,
+  "peak_dbfs": -9,
+  "loop": true,
+  "layers": [
+    {
+      "preset": "surf",
+      "at_ms": 0,
+      "duration_ms": 5200,
+      "count": 1,
+      "gap_ms": 0,
+      "pitch": 0,
+      "brightness": -0.2,
+      "reverse": false,
+      "gain_db": 0,
+      "pan": -0.28
+    },
+    {
+      "preset": "wind",
+      "at_ms": 0,
+      "duration_ms": 5200,
+      "count": 1,
+      "gap_ms": 0,
+      "pitch": 0,
+      "brightness": 0,
+      "reverse": false,
+      "gain_db": -5,
+      "pan": 0.58
+    },
+    {
+      "preset": "rain",
+      "at_ms": 0,
+      "duration_ms": 5200,
+      "count": 1,
+      "gap_ms": 0,
+      "pitch": -3,
+      "brightness": 0,
+      "reverse": false,
+      "gain_db": -15,
+      "pan": 0.15
+    }
+  ]
+}

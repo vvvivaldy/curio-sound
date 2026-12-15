@@ -1,0 +1,22 @@
+{
+  "other_matches": [],
+  "report": {
+    "duration_ms": 2040,
+    "hz": 48000,
+    "channels": 2,
+    "bits": 24,
+    "peak_dbfs": -5,
+    "rms_dbfs": -20.29,
+    "peak_ms": 1004,
+    "onset_ms": 195,
+    "sync_ms": 530,
+    "sync_method": "user",
+    "loop": false
+  },
+  "bytes": 587564,
+  "id": "gen-e207d77d804adc3e",
+  "sha256": "e207d77d804adc3e99454c14600fe869a602a98b4cdd0df7ce451182fb25db81",
+  "engine": "curio-synth-v1",
+  "path": "curio.wav",
+  "recipe_path": "curio.recipe.json"
+}

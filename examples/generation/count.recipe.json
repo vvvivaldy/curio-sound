@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "duration_ms": 910,
+  "theme": "wood",
+  "seed": 82,
+  "peak_dbfs": -8,
+  "loop": false,
+  "layers": [
+    {
+      "preset": "click",
+      "at_ms": 0,
+      "duration_ms": 80,
+      "count": 6,
+      "gap_ms": 90,
+      "pitch": 4,
+      "brightness": 0,
+      "reverse": false,
+      "gain_db": -6,
+      "pan": 0
+    },
+    {
+      "preset": "pop",
+      "at_ms": 625,
+      "duration_ms": 266,
+      "count": 1,
+      "gap_ms": 0,
+      "pitch": 2,
+      "brightness": 0,
+      "reverse": false,
+      "gain_db": 0,
+      "pan": 0
+    }
+  ],
+  "sync_ms": 630
+}

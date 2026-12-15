@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Curio Sound • Synthesis recipe v1",
+  "description": "Milliseconds. All layer repeats must fit the file. The renderer also checks relative limits and loop compatibility.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "duration_ms",
+    "layers"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 12000
+    },
+    "theme": {
+      "enum": [
+        "clean",
+        "warm",
+        "glass",
+        "wood",
+        "arcade",
+        "cinema"
+      ]
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "peak_dbfs": {
+      "type": "number",
+      "minimum": -48,
+      "maximum": -1
+    },
+    "sync_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 11999
+    },
+    "loop": {
+      "type": "boolean"
+    },
+    "layers": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "preset"
+        ],
+        "properties": {
+          "preset": {
+            "enum": [
+              "success",
+              "error",
+              "toggle",
+              "typing",
+              "click",
+              "pop",
+              "notify",
+              "coin",
+              "jump",
+              "magic",
+              "bell",
+              "logo",
+              "riser",
+              "whoosh",
+              "bass",
+              "impact",
+              "glitch",
+              "shutter",
+              "knock",
+              "drop",
+              "kick",
+              "snare",
+              "hat",
+              "rain",
+              "wind",
+              "surf",
+              "drone"
+            ]
+          },
+          "at_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11980
+          },
+          "duration_ms": {
+            "type": "integer",
+            "minimum": 20,
+            "maximum": 12000
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32
+          },
+          "gap_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 12000
+          },
+          "gain_db": {
+            "type": "number",
+            "minimum": -48,
+            "maximum": 12
+          },
+          "pitch": {
+            "type": "number",
+            "minimum": -24,
+            "maximum": 12
+          },
+          "brightness": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "pan": {
+            "oneOf": [
+              {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1
+              },
+              {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                }
+              }
+            ]
+          },
+          "reverse": {
+            "type": "boolean"
+          }
+        },
+        "if": {
+          "properties": {
+            "count": {
+              "minimum": 2
+            }
+          },
+          "required": [
+            "count"
+          ]
+        },
+        "then": {
+          "required": [
+            "gap_ms"
+          ],
+          "properties": {
+            "gap_ms": {
+              "minimum": 10
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "gap_ms": {
+              "const": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "loop": {
+        "const": true
+      }
+    },
+    "required": [
+      "loop"
+    ]
+  },
+  "then": {
+    "properties": {
+      "duration_ms": {
+        "minimum": 400
+      },
+      "layers": {
+        "items": {
+          "properties": {
+            "preset": {
+              "enum": [
+                "wind",
+                "surf",
+                "rain",
+                "drone"
+              ]
+            },
+            "pan": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "at_ms": {
+              "const": 0
+            },
+            "count": {
+              "const": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

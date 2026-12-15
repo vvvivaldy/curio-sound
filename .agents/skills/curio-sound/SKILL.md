@@ -1,9 +1,20 @@
 ---
 name: curio-sound
-description: Find local Curio Sound effects and music, choose sync points, export clips with credits or mix a timed WAV. Use for sound design, UI feedback, game audio, video cues and background music from this library. Подбор звуков, музыкальной подложки и монтаж по таймкодам.
+description: Synthesize new sound effects, variations, loops and coherent UI sets with Curio Sound. Find local music and recordings, choose sync points, export clips with credits or mix a timed WAV. Use for sound design, UI feedback, game audio, video cues and background music from this library. Генерация звуков по описанию, подбор музыки, звуковой дизайн и монтаж по таймкодам.
 ---
 
 Locate `curio.py` three directories above this skill folder or use the library path supplied by the user. Run it with Python 3.11+. Relative asset paths belong to the library. Write the result to the destination project.
+
+## Generate or design a sound
+
+For a synthesis request, read [GENERATION.md](../../../docs/GENERATION.md). A real-world recording can be a better fit for a precise object, action or environment. Follow an explicit request to generate. For unsupported events, explain the gap or assemble a layered effect.
+
+1. State the event first in English or Russian. Use `python3 curio.py make "soft click 85 ms" --plan` to confirm the preset and inspect `other_matches`. Use `make --list` to see available names. CLI synthesis needs Node.js 18+.
+2. Run `make "soft click 85 ms" --seed 42 --variants 3 --out NEW_DIR` or `make --set ui --theme warm --out NEW_DIR`. Keep a common theme for related signals. For layered cues, edit a copy of the [sample recipe](../../../examples/generation/pay.recipe.json), then use `make --recipe PATH --out NEW.wav`. For a texture, use `--loop` and check the seam.
+3. Review the WAV, onset, peak, duration and timing. For a revision, keep seed fixed and vary one control. Preserve the selected recipe and report. Use `mix TIMELINE --generated NEW_DIR --out FINAL.wav` to combine generated IDs with local clips. Never claim to have listened based on measurements alone.
+4. MCP `curio_make` accepts `prompt` or `recipe_json` and returns a recipe by default. Request `audio=true` for a WAV up to three seconds. If no tools exist, output only a [valid recipe](../../../examples/recipe.schema.json) to open in the browser.
+
+## Find and edit recordings
 
 - `search "soft click" --max 0.3 -n 3` and `search --category music --min 60 -n 3` give small JSON lists. Use Russian or English. If nothing fits, relax one constraint or use a shorter synonym. `info ID` provides full context. Use the actual ID and confirm availability.
 - For commercial or unspecified use keep the default free filter. When credits are acceptable, `--policy credit` also admits CC BY. Preserve `credits.txt`. A catalogue-only match cannot replace a local file.

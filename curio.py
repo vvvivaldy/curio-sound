@@ -8,11 +8,13 @@ import sys
 import library as lib
 import music
 import mix
+import generate
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest="command", required=True)
+    generate.arguments(subs)
     subs.add_parser("stats")
     check = subs.add_parser("check",help="Verify all present files, require starter or full set")
     check.add_argument("--full",action="store_true")
@@ -38,6 +40,7 @@ def main():
     merge = subs.add_parser("mix")
     merge.add_argument("spec",type=Path)
     merge.add_argument("--out")
+    merge.add_argument("--generated", type=Path, help="Folder containing Curio make outputs")
     merge.add_argument("--plan",action="store_true")
     for p in (fetch, export, merge):
         p.add_argument("--policy",choices=["free","credit","nc"],default="free")
@@ -45,6 +48,9 @@ def main():
     subs.add_parser("mcp", help="Local read-only MCP server over stdio")
     args = vars(parser.parse_args())
     command=args.pop("command")
+    if command=="make":
+        print(json.dumps(generate.make(**args),ensure_ascii=False,indent=2))
+        return
     db=lib.read()
     if command=="serve":
         from server import serve
@@ -70,13 +76,18 @@ def main():
     elif command=="mix":
         if not (args["plan"] or args["out"]):
             parser.error("Provide --plan or --out file.wav")
-        result=mix.mix(db,json.loads(args["spec"].read_text()),args["out"],args["policy"],args["plan"])
+        spec=json.loads(args["spec"].read_text(encoding="utf-8"))
+        if args["generated"]:
+            if not isinstance(spec,dict) or not isinstance(spec.get("events"),list):
+                raise ValueError("Invalid timeline")
+            db=generate.load_for_mix(db,args["generated"],{e["id"] for e in spec["events"] if isinstance(e,dict)})
+        result=mix.mix(db,spec,args["out"],args["policy"],args["plan"])
     print(json.dumps(result,ensure_ascii=False,indent=2))
 
 
 if __name__=="__main__":
     try:
         main()
-    except (ValueError,TypeError,KeyError,OSError,subprocess.CalledProcessError) as error:
+    except (ValueError,TypeError,KeyError,OSError,subprocess.SubprocessError) as error:
         print(json.dumps({"error":str(error)},ensure_ascii=False),file=sys.stderr)
         sys.exit(1)

@@ -155,7 +155,7 @@ $("help").onclick=()=>{
  const text="Используй локальную библиотеку Curio Sound. Прочитай AGENTS.md. Проверь каждый ID командой python3 curio.py info ID. Подбери позиции по sync_ms, сохрани титры и укажи, какие файлы использованы.\n"+picks.map(r=>r.id+" · "+r.title+" · "+r.license).join("\n");
  modal("Curio Sound для ИИ",`<p>Откройте папку curio-sound в Codex или другом агенте с доступом к файлам. Ниже ${saved.size?"ваше избранное":"выбранный звук"} и задание для агента.</p><pre>${esc(text)}</pre>
  <button class="pill" id="modalCopy">Скопировать задание</button><p>Поиск из папки библиотеки</p><pre>python3 curio.py search "мягкий щелчок" --max 0.3 -n 3\npython3 curio.py search --category music --min 60 -n 5</pre>
- <p>Пробел управляет воспроизведением, стрелки переключают записи, клавиша / открывает поиск. Нажмите на название, чтобы посмотреть путь и лицензию.</p>`);
+ <p>Для нового звука нажмите «Создать звук» или передайте агенту описание и файл docs/GENERATION.md. Готовый рецепт JSON можно открыть в генераторе.</p><pre>python3 curio.py make "мягкий щелчок" --variants 3 --out exports/clicks</pre>`);
  $("modalCopy").onclick=e=>copy(text,e.currentTarget);
 };
 $("current").onclick=()=>details(current);

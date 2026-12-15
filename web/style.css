@@ -79,7 +79,7 @@ input[type=range]::-moz-range-thumb{border:0;width:16px;height:16px;border-radiu
 #notice{position:fixed;bottom:calc(var(--player) + 18px);left:50%;transform:translateX(-50%);z-index:5;padding:12px 20px;background:#323438;color:var(--ink);border:1px solid #5b5d63;border-radius:8px;max-width:95vw;font-size:16px}
 dialog{background:var(--sheet);color:var(--ink);max-width:min(565px,94vw);padding:28px;border:1px solid var(--border);border-radius:14px;max-height:88dvh}
 dialog::backdrop{background:#000a}
-dialog form{float:right}
+#dialog form{float:right}
 dialog h2{margin:0 25px 16px 0;font-size:25px;overflow-wrap:anywhere}
 dialog p,dialog pre{font-size:16px;line-height:1.5;margin:12px 0;overflow-wrap:anywhere;color:#d2d3d8;white-space:pre-wrap}
 dialog pre{padding:14px 16px;background:var(--bg);border-radius:6px;color:var(--accent);font-size:14px}
@@ -120,3 +120,69 @@ dialog .pill{margin:18px 0 0}
   #notice{width:max-content}.search input::placeholder{font-size:14px}
 }
 @media(max-width:380px){nav{gap:9px}.brand{font-size:18px}.grid{grid-template-columns:42px minmax(0,1fr) 93px}.row time{display:none}#help span{display:none}}
+
+/* Generator uses the existing player palette, typography and transport. */
+#createSound{color:var(--accent);gap:7px}
+#createSound:hover{color:#f4ffce}
+#studio{width:606px;max-width:95vw;max-height:92dvh;background:#191a1d}
+#studio .dismiss{float:right;width:30px;height:30px}
+#studio h2{margin-bottom:20px;font-size:26px}
+#studio label{display:flex;flex-direction:column;gap:7px;font-size:14px;color:#c3c4c9}
+#studio input,#studio select{color:var(--ink);border:1px solid #5b5c62;min-width:0;width:100%;background:#101113;border-radius:7px;height:41px;font-size:16px;padding:0 10px}
+#studio .studioPrompt input{height:48px;font-size:18px;padding:0 15px}
+#studio .suggestions{display:flex;gap:8px 18px;font-size:14px;flex-wrap:wrap;margin:11px 0 20px;color:#cbccd1}
+#studio .suggestions button{border-bottom:1px dashed #67686c;padding-bottom:2px}
+#studio .controls{display:grid;grid-template-columns:1.35fr 1.15fr .9fr;gap:13px}
+#studio .createRow,#studio .downloads,#studio .audition,#takesHeading{display:flex;align-items:center;gap:20px}
+#studio .createRow{margin-top:19px}
+#studio .pill{margin:0;height:44px}
+#studio .pill:disabled{opacity:.6}
+#studio .loadRecipe{font-size:15px}
+#synthError{color:#ffc99e;font-size:15px}
+#studio .takes{margin-top:22px;border-top:1px solid var(--border);padding-top:18px}
+#takesHeading{justify-content:space-between;font-size:19px}
+#takesHeading span{color:var(--muted);font:14px ui-monospace,monospace;white-space:nowrap}
+#studio .compare{display:flex;gap:9px;margin:15px 0 6px}
+#studio .compare button{flex:1;font-size:15px;padding:9px 5px;border:1px solid var(--border);border-radius:7px}
+#studio .compare [aria-pressed=true]{background:#defd6910;border-color:var(--accent)}
+#studio .audition{gap:15px;padding-top:10px}
+#listenTake{flex:none;width:43px;height:43px;background:var(--accent);color:var(--bg);border-radius:50%}
+#studio .envelope{flex:1;min-width:0;color:var(--accent);height:57px}
+#studio .envelope svg{width:100%;height:100%}
+#studio time{font-size:15px}
+#studio .measure{color:#c4c5cb;font-size:14px;margin:6px 0 17px}
+#studio .downloads{font-size:16px;color:#e3e3e7}
+#studio .downloads a{font-weight:550;padding:9px 0}
+#studio #saveWav{display:inline-flex;align-items:center;gap:9px;border:1px solid #808187;padding:10px 15px;border-radius:7px}
+#saveWav:before{content:"↓";font-size:20px;line-height:1;color:var(--accent)}
+#studio small{display:block;color:#a8a9b0;font-size:13px;line-height:1.4;margin-top:16px}
+#studio small:empty{display:none}
+@media(max-width:770px){
+  nav{gap:14px}.brand{font-size:21px;gap:9px}.brand svg{width:25px}nav button{font-size:15px;gap:7px}
+  #studio{padding:21px}
+}
+@media(max-width:550px){
+  #studio h2{font-size:22px;margin-bottom:15px}
+  #studio{padding:17px}
+  #studio .controls{grid-template-columns:1fr 1fr;gap:9px}
+  #studio .controls label:last-child{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  #studio .suggestions{font-size:13px;gap:8px 12px;margin:9px 0 14px}
+  #studio .studioPrompt input,#studio .controls select{font-size:16px;padding:0 6px}
+  #studio .createRow,#studio .downloads{gap:10px;justify-content:space-between;flex-wrap:wrap}
+  #studio .loadRecipe,#studio .pill,#studio .compare button,#studio .downloads{font-size:14px}
+  #studio .pill,#studio #saveWav{padding:9px 10px}
+  #studio .audition{gap:9px}
+  #studio .takes{margin-top:16px;padding-top:15px}
+  #studio .privacy{font-size:12px}
+  #createSound{gap:3px}nav{gap:11px}
+  #help span{display:none}.brand{font-size:19px;gap:7px}.brand svg{width:22px}
+}
+@media(max-width:400px){
+  nav{gap:8px}#createSound svg{width:16px}.brand{font-size:17px;gap:6px}
+  nav button{gap:4px;font-size:14px}
+  #favCount{font-size:12px;padding:0 5px}
+}
+@media(max-width:360px){
+  nav .brand svg,#createSound svg{display:none}
+  #studio .pill,#studio .loadRecipe,#studio .downloads{font-size:13px}
+}

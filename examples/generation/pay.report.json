@@ -1,0 +1,22 @@
+{
+  "other_matches": [],
+  "report": {
+    "duration_ms": 820,
+    "hz": 48000,
+    "channels": 2,
+    "bits": 24,
+    "peak_dbfs": -8,
+    "rms_dbfs": -22.22,
+    "peak_ms": 418,
+    "onset_ms": 0,
+    "sync_ms": 156,
+    "sync_method": "user",
+    "loop": false
+  },
+  "bytes": 236204,
+  "id": "gen-33fdb90f99e52eb9",
+  "sha256": "33fdb90f99e52eb94df6a38c252fd8158bbad916a1f074cc24a3764670e4ea19",
+  "engine": "curio-synth-v1",
+  "path": "pay.wav",
+  "recipe_path": "pay.recipe.json"
+}

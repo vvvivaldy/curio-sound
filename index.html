@@ -9,11 +9,14 @@
   <link rel="stylesheet" href="web/style.css">
   <script defer src="web/data.js"></script>
   <script defer src="offline/ready.js"></script>
+  <script defer src="web/synth.js"></script>
   <script defer src="web/app.js"></script>
+  <script defer src="web/studio.js"></script>
 </head>
 <body>
   <header><nav class="wrap">
     <strong class="brand"><svg width="36" height="28" viewBox="0 0 36 28" aria-hidden="true"><path stroke="currentColor" stroke-width="3.3" d="M3 25V16M10.5 25V6M18 25V11M25.5 25V1M33 25V14"/></svg>Curio Sound</strong>
+    <button id="createSound" aria-label="Создать звук"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span>Создать<span class="long"> звук</span></span></button>
     <button id="favorites" aria-pressed="false" aria-label="Избранное"><span data-icon="heart"></span><span class="long">Избранное</span><b id="favCount">0</b></button>
     <i class="line"></i>
     <button id="help"><span data-icon="book"></span>Для ИИ</button>

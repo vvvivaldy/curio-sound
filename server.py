@@ -9,7 +9,7 @@ import library as lib
 
 def serve(db, port=8765):
     allowed={"/"+r["path"] for r in db.values() if r.get("path")}
-    allowed.update({"/index.html","/web/data.js","/web/app.js","/web/style.css"})
+    allowed.update({"/index.html","/web/data.js","/web/app.js","/web/synth.js","/web/studio.js","/web/style.css"})
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             self.send_file(True)
@@ -71,7 +71,7 @@ def serve(db, port=8765):
             self.send_header("Content-Length",str(n))
             self.send_header("Cross-Origin-Resource-Policy","same-origin")
             self.send_header("X-Content-Type-Options","nosniff")
-            self.send_header("Content-Security-Policy","default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'")
+            self.send_header("Content-Security-Policy","default-src 'self'; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'")
             self.end_headers()
 
         def data(self,b,mime,body):

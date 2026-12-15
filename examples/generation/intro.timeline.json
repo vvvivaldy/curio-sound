@@ -1,0 +1,8 @@
+{
+  "duration_ms": 4100,
+  "events": [
+    {"id":"kit-click-button-soft", "at_ms":150, "peak_dbfs":-15},
+    {"id":"gen-232f2535a97dab20", "at_ms":970, "peak_dbfs":-10},
+    {"id":"gen-e207d77d804adc3e", "at_ms":2080, "peak_dbfs":-5}
+  ]
+}

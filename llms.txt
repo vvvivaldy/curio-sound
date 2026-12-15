@@ -4,13 +4,17 @@
 
 - [Agent workflow](AGENTS.md)
 - [Agent integration, Astra examples and fallback](docs/AI.md)
+- [Generate local WAVs, variants, sets and loops](docs/GENERATION.md)
+- [Synthesis recipe schema](examples/recipe.schema.json)
+- [Layered sound example](examples/generation/pay.recipe.json)
 - [Cue design](docs/EDITING.md)
 - [Sources and usage rules](docs/SOURCES.md)
 - [Small curated index](catalog/picks.json)
 - [Timeline example](examples/product.json)
 - [Schema](examples/timeline.schema.json)
 
-Start with python3 curio.py search "soft click" --max 0.3 -n 3
+Create with python3 curio.py make "soft click" --variants 3 --out NEW_DIR
+Find recordings with python3 curio.py search "soft click" --max 0.3 -n 3
 Check python3 curio.py info ID
 Use python3 curio.py export ID --out NEW_DIR
 Search filters take seconds. Cue positions are in milliseconds. Use existing IDs only.

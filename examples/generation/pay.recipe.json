@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "duration_ms": 820,
+  "theme": "glass",
+  "seed": 13,
+  "peak_dbfs": -8,
+  "loop": false,
+  "layers": [
+    {
+      "preset": "click",
+      "at_ms": 0,
+      "duration_ms": 73,
+      "count": 1,
+      "gap_ms": 0,
+      "pitch": -4,
+      "brightness": 0,
+      "reverse": false,
+      "gain_db": -11,
+      "pan": 0
+    },
+    {
+      "preset": "success",
+      "at_ms": 150,
+      "duration_ms": 670,
+      "count": 1,
+      "gap_ms": 0,
+      "pitch": -3,
+      "brightness": -0.42,
+      "reverse": false,
+      "gain_db": 0,
+      "pan": 0
+    },
+    {
+      "preset": "bell",
+      "at_ms": 413,
+      "duration_ms": 404,
+      "count": 1,
+      "gap_ms": 0,
+      "pitch": 0,
+      "brightness": 0,
+      "reverse": false,
+      "gain_db": -18,
+      "pan": 0.14
+    }
+  ],
+  "sync_ms": 156
+}
