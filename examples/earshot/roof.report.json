@@ -1,0 +1,34 @@
+{
+  "bytes": 1633076,
+  "selected": "recipe/under_the_eaves",
+  "report": {
+    "duration_ms": 5670.25,
+    "peak_dbfs": -1.659,
+    "sync_ms": 4.104,
+    "sync_method": "onset_-40dB",
+    "loop": false,
+    "sample_rate": 48000,
+    "channels": 2
+  },
+  "summary": "take.wav: recipe/under_the_eaves (5.67 s, peak at 1.41 s, -14 LUFS, clean) [recipe]\nbuilt from: rain/tin_roof; thunder/roll (under 1800 Hz)",
+  "other_matches": [],
+  "unknown": [],
+  "not_in_sound": [],
+  "checks": {
+    "ok": true,
+    "warnings": [],
+    "notes": [
+      {
+        "code": "tail",
+        "msg": "the tail rises again by 9 dB (a second event, a roll or a double member)"
+      }
+    ]
+  },
+  "ignored": [],
+  "events_s": [],
+  "engine": "earshot-1.0.0",
+  "id": "gen-79a855e21e012ade",
+  "sha256": "79a855e21e012ade52b54ec2e8c2f2a16c617f925256dc1857bb92ef681f0b1b",
+  "path": "roof.wav",
+  "recipe_path": "roof.recipe.json"
+}

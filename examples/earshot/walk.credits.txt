@@ -1,0 +1,8 @@
+Curio Sound
+Edited, levelled and mixed. See the accompanying timing plan.
+
+gen-79a855e21e012ade · roof · LicenseRef-Earshot-Output
+Curio Sound · procedural synthesis · earshot-1.0.0 · seed 41
+
+gen-2c9a49c0a6c1b33d · gravel · LicenseRef-Earshot-Output
+Curio Sound · procedural synthesis · earshot-1.0.0 · seed 19

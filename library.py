@@ -49,6 +49,8 @@ def exists(row):
 def brief(r):
     result = {k:r.get(k) for k in ("id","title","artist","category","source","duration_ms","sync_ms",
               "sync_method","format","peak_dbfs","license","policy","bpm_estimate","path","bytes") if r.get(k) is not None}
+    if r["source"] == "earshot":
+        result["earshot_id"] = r["origins"][0]["original"]
     result["available"] = exists(r)
     if not result["available"]:
         result.pop("path",None)
@@ -128,6 +130,8 @@ def lookup(db, key):
 
 def info(db,key):
     r = dict(lookup(db,key))
+    if r["source"] == "earshot":
+        r["earshot_id"] = r["origins"][0]["original"]
     r["available"] = exists(r)
     if key.startswith("kit-"):
         r["guide"] = next(s for s in json.loads((CAT/"kit-sounds.json").read_text())["sounds"] if s["id"] == key[4:])

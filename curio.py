@@ -12,9 +12,16 @@ import generate
 
 
 def main():
+    if sys.argv[1:2] == ["earshot"]:
+        import earshot_bridge
+        if sys.argv[2:3] == ["take"]:
+            print(json.dumps(earshot_bridge.take(sys.argv[3:]),ensure_ascii=False,indent=2))
+            return
+        sys.exit(subprocess.call(earshot_bridge.command(*sys.argv[2:])))
     parser = argparse.ArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest="command", required=True)
     generate.arguments(subs)
+    subs.add_parser("earshot", help="Native Earshot synthesizer, bank, recipes, kits and resynthesis")
     subs.add_parser("stats")
     check = subs.add_parser("check",help="Verify all present files, require starter or full set")
     check.add_argument("--full",action="store_true")

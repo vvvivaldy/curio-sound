@@ -4,6 +4,7 @@
 
 - [Agent workflow](AGENTS.md)
 - [Agent integration, Astra examples and fallback](docs/AI.md)
+- [Native Earshot for agents, recipes, kits, resynthesis and MCP](docs/EARSHOT.md)
 - [Generate local WAVs, variants, sets and loops](docs/GENERATION.md)
 - [Synthesis recipe schema](examples/recipe.schema.json)
 - [Layered sound example](examples/generation/pay.recipe.json)
@@ -13,7 +14,9 @@
 - [Timeline example](examples/product.json)
 - [Schema](examples/timeline.schema.json)
 
-Create with python3 curio.py make "soft click" --variants 3 --out NEW_DIR
+Synthesize with python3 curio.py earshot take --id design/step/gravel --events 4 --duration-ms 2000 --out NEW.wav
+MCP curio_earshot takes one id, English prompt or recipe_json. No listening models. Use earshot make / build / fit for native CLI work.
+Create a browser-compatible recipe with python3 curio.py make "soft click" --variants 3 --out NEW_DIR
 Find recordings with python3 curio.py search "soft click" --max 0.3 -n 3
 Check python3 curio.py info ID
 Use python3 curio.py export ID --out NEW_DIR

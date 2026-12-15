@@ -3,6 +3,7 @@ import base64
 import json
 import subprocess
 import generate
+import earshot_bridge as ear
 import sys
 import library as lib
 from mix import placement
@@ -24,6 +25,9 @@ TOOLS = [
         "duration_ms":{"type":"integer","minimum":20,"maximum":12000}, "seed":{"type":"integer","minimum":0,"maximum":2147483647},
         "audio":{"type":"boolean","default":False}
     },[]),
+    ("curio_earshot","Synthesize one original Earshot take offline. Pass id (e.g. ear-design-step-gravel), English prompt or recipe_json. Design controls include events, voice, material and eight axes. Bank takes allow pitch, weight and apex_ms. Returns recipe and measured report. Set audio to include the first 3 s of WAV.",{
+        **ear.FIELDS, "audio":{"type":"boolean","default":False}
+    },[]),
     ("curio_cue","Compute placement and leading trim for one local sound. All times in milliseconds. This does not write or play audio.",
      {"id":TEXT, "at_ms":{"type":"number","minimum":0},"rate":{"type":"number","minimum":.5,"maximum":2}},
      ["id","at_ms"])
@@ -44,6 +48,24 @@ def call(db,name,args):
             raise ValueError(f"Bad argument {k}")
         if "minimum" in field and v<field["minimum"] or "maximum" in field and v>field["maximum"]:
             raise ValueError(f"Out of range {k}")
+    if name=="curio_earshot":
+        import io
+        import wave
+        opts=dict(args)
+        audio=opts.pop("audio",False)
+        job, data=ear.render(ear.normalize(opts, db))
+        if not audio:
+            return job, None
+        with wave.open(io.BytesIO(data),"rb") as src:
+            frames=src.getframerate()*3
+            if src.getnframes() > frames:
+                buf=io.BytesIO()
+                with wave.open(buf,"wb") as dst:
+                    dst.setparams(src.getparams())
+                    dst.writeframes(src.readframes(frames))
+                data=buf.getvalue()
+                job.update(preview_ms=3000, preview_truncated=True)
+        return job, data
     if name=="curio_make":
         opts=dict(args)
         prompt=opts.pop("prompt",None)
@@ -100,13 +122,13 @@ def response(db,req):
     elif method=="tools/call":
         try:
             value=call(db,p["name"],p.get("arguments",{}))
-            value, wav = value if p["name"]=="curio_make" else (value, None)
+            value, wav = value if p["name"] in ("curio_make","curio_earshot") else (value, None)
             content=json.dumps(value,ensure_ascii=False,allow_nan=False)
             blocks=[{"type":"text","text":content}]
             if wav:
                 blocks.append({"type":"audio","mimeType":"audio/wav","data":base64.b64encode(wav).decode("ascii")})
             result={"content":blocks,"isError":False}
-        except (ValueError,TypeError,KeyError,OSError,subprocess.SubprocessError) as exc:
+        except (ValueError,TypeError,KeyError,OSError,RecursionError,subprocess.SubprocessError) as exc:
             result={"content":[{"type":"text","text":str(exc)}],"isError":True}
     else:
         return dict(envelope,error={"code":-32601,"message":"Method not found"})

@@ -1,0 +1,9 @@
+{
+  "name": "under_the_eaves",
+  "says": "rain on a metal roof and a low roll of thunder in the distance",
+  "dur": 6.0,
+  "layers": [
+    {"sound":"rain/tin_roof","dur":6.0,"gain":-6,"fade_in":0.2,"fade_out":0.85},
+    {"sound":"thunder/roll","at":0.85,"dur":5.0,"lowpass":1800,"gain":-10,"fade_out":1.1}
+  ]
+}

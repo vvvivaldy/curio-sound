@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import wave
+import earshot_bridge as ear
 
 ROOT = Path(__file__).resolve().parent
 ENGINE = "curio-synth-v1"
@@ -93,11 +94,16 @@ def make(prompt="", out=None, plan=False, recipe=None, variants=1, **opts):
     result, audio = run(request)
     if plan:
         return result
+    return save(result, audio, out, single)
+
+
+def save(result, audio, out, single):
     offset = 0
     files, saved = [], []
     for job in result["jobs"]:
         spec = job["recipe"]
-        name = spec["layers"][0]["preset"] if len(spec["layers"]) == 1 else "layers"
+        presets = [job["selected"]] if "selected" in job else [s["preset"] for s in spec["layers"]]
+        name = presets[0].replace("/", "-") if len(presets) == 1 else "layers"
         wav = out if single else out / f"{name}-{spec['seed']}.wav"
         sidecar = wav.with_suffix(".recipe.json")
         report = wav.with_suffix(".report.json")
@@ -108,8 +114,10 @@ def make(prompt="", out=None, plan=False, recipe=None, variants=1, **opts):
             files.append((dst, (json.dumps(value, ensure_ascii=False, indent=2)+"\n").encode()))
         offset += job["bytes"]
         saved.append(dict(id=job["id"], wav=str(wav.resolve()), recipe=str(sidecar.resolve()),
-                          report=str(report.resolve()), seed=spec["seed"], presets=[s["preset"] for s in spec["layers"]],
+                          report=str(report.resolve()), seed=spec["seed"], presets=presets,
                           other_matches=job["other_matches"], **job["report"]))
+        if job["engine"] == ear.ENGINE:
+            saved[-1].update({k:job[k] for k in ("engine","summary","unknown","not_in_sound","ignored","checks","events_s")})
     if any(p.exists() or p.is_symlink() for p,_ in files):
         raise ValueError("Choose a fresh WAV and unused .recipe.json and .report.json names")
     for p,data in files:
@@ -128,21 +136,25 @@ def load_for_mix(db, folder, requested):
         if path.is_symlink():
             continue
         row = read_json(path)
-        if not isinstance(row, dict) or row.get("engine") != ENGINE or row.get("id") not in requested:
+        if not isinstance(row, dict) or row.get("engine") not in (ENGINE, ear.ENGINE) or row.get("id") not in requested:
             continue
         # Derive paths from the sibling filename, never from untrusted JSON.
         stem = path.name[:-len(".report.json")]
         wav = folder / (stem + ".wav")
         recipe = folder / (stem + ".recipe.json")
-        if wav.is_symlink() or recipe.is_symlink() or wav.stat().st_size > 12000*288+44:
+        native = row["engine"] == ear.ENGINE
+        if wav.is_symlink() or recipe.is_symlink() or wav.stat().st_size > (ear.MAX_WAV if native else 12000*288+44):
             raise ValueError("Invalid local generation files")
-        header, data = run({"recipe":read_json(recipe)})
-        check = header["jobs"][0]
+        if native:
+            check, data = ear.render(read_json(recipe))
+        else:
+            header, data = run({"recipe":read_json(recipe)})
+            check = header["jobs"][0]
         if check["id"] != row["id"] or check["sha256"] != row["sha256"] or wav.read_bytes() != data:
             raise ValueError(f"Generated file or recipe changed: {stem}. Regenerate the take before mixing.")
         spec, report = check["recipe"], check["report"]
         result[row["id"]] = dict(id=row["id"], title=stem, path=str(wav.resolve()), sha256=check["sha256"],
-                                  bytes=len(data), policy="free", license="LicenseRef-Curio-Synth",
+                                  bytes=len(data), policy="free", license="LicenseRef-Earshot-Output" if native else "LicenseRef-Curio-Synth",
                                   source="synth", category="synth", format="wav",
-                                  credit=f"Curio Sound · procedural synthesis · {ENGINE} · seed {spec['seed']}", **report)
+                                  credit=f"Curio Sound · procedural synthesis · {check['engine']} · seed {spec['seed']}", **report)
     return result

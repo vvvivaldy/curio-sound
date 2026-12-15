@@ -108,3 +108,65 @@
 птицы пение birds chirping sing singing
 тяжелый мощный глухой deep heavy impact
 переход свип move whoosh
+# Earshot materials, actions, environments and recipe names
+грави щебн щебень gravel
+гальк камешк pebbles
+бетон concrete
+трав траве травы газон lawn grass
+каблук heels
+снег сугроб snow powder
+лед льда льду льдом ice
+камень камн stone rock rocks
+полу пол доска доски половиц floor floorboard
+плитк кафел tile
+ветки веточк twigs branches
+листв листь leaves foliage
+лужа лужи луже лужам puddle
+грязь грязи mud
+крыше крышу крыша крыши кровл roof
+жестян жестянк жестяно tin
+зонт umbrella
+палатк tent
+окно окну окна стеклу window
+раскат грохот roll rumble
+далек отдаленн дальн distant
+град hail
+трещин треск хруст crack cracking crackle
+водопад waterfall
+кран faucet tap
+воды воде воду water
+порыв gust
+сердце сердцебиен сердца heart heartbeat
+дыхани вдох выдох breath breathing gasp
+лавина лавины лавину avalanche
+ворота воротам gate
+скрип creak creaky squeak
+дверной дверн door doorbell
+хлопан захлоп slam
+открыт открыв open opening
+закрыт закрыв close closing shut
+ящик drawer
+пробка пробки cork
+шампанск champagne
+бокалы бокал glass glasses
+будильник сигнализац alarm
+кофемашин coffee
+чайник kettle
+блендер blender
+лифт elevator lift
+двигател мотор engine motor
+сирен siren
+вертолет helicopter
+взлет takeoff launch
+ракет rocket
+космическ космос звездолет spaceship space
+портал portal
+крыль wings
+призрак привиден ghost
+робот robot
+маленьк мини tiny little small
+калимб kalimba
+маримб marimba
+вибрафон vibraphone
+арфа арфы harp
+гонг gong

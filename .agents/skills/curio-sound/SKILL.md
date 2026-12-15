@@ -1,11 +1,20 @@
 ---
 name: curio-sound
-description: Synthesize new sound effects, variations, loops and coherent UI sets with Curio Sound. Find local music and recordings, choose sync points, export clips with credits or mix a timed WAV. Use for sound design, UI feedback, game audio, video cues and background music from this library. Генерация звуков по описанию, подбор музыки, звуковой дизайн и монтаж по таймкодам.
+description: Generate sound effects with native Earshot in Curio Sound, including Foley, layered recipes, variations, resynthesis, loops and UI sets. Find local music and recordings, choose sync points, export clips with credits or mix a timed WAV. Use for sound design, UI feedback, game audio, video cues and background music from this library. Генерация звуков по описанию, подбор музыки, звуковой дизайн и монтаж по таймкодам.
 ---
 
 Locate `curio.py` three directories above this skill folder or use the library path supplied by the user. Run it with Python 3.11+. Relative asset paths belong to the library. Write the result to the destination project.
 
-## Generate or design a sound
+## Design with Earshot
+
+Prefer [Earshot](../../../docs/EARSHOT.md) for local synthesis. Use CPython 3.12. Check `python3 curio.py earshot status`. No model downloads. A first render can take longer while Numba initializes.
+
+1. Translate the brief into an English event and material, or use `search "gravel" --source earshot --catalog -n 3`. Reuse an actual `earshot_id`. `design/`, `bank/` and `recipe/` select different controls.
+2. Run `python3 curio.py earshot take --id design/step/gravel --events 4 --duration-ms 2000 --seed 19 --out NEW.wav`. For a layered effect start with `earshot build` or edit [roof.json](../../../examples/earshot/roof.json). Native `earshot make` takes seconds and supports variants and sets. Use `earshot fit` on recordings supplied for the task.
+3. Review the real duration, events, checks, ignored words and controls. Change one parameter and preserve the seed for comparisons. Use `earshot take --repeat SAVED.recipe.json --seed 20 --out NEXT.wav`. Keep sidecars for `mix --generated`. Measurements cannot establish a semantic match.
+4. MCP `curio_earshot` takes one ID, English prompt or native recipe JSON string. Set `audio=true` for up to three seconds of audio. The report describes the entire take. No shell is required for this tool.
+
+## Generate a Curio v1 browser sound
 
 For a synthesis request, read [GENERATION.md](../../../docs/GENERATION.md). A real-world recording can be a better fit for a precise object, action or environment. Follow an explicit request to generate. For unsupported events, explain the gap or assemble a layered effect.
 

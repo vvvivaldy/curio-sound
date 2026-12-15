@@ -1,0 +1,7 @@
+{
+  "id": "design/step/gravel",
+  "seed": 19,
+  "duration_ms": 2000,
+  "events": 4,
+  "engine": "earshot-1.0.0"
+}

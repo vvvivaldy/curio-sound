@@ -1,0 +1,43 @@
+{
+  "bytes": 576044,
+  "selected": "design/step/gravel",
+  "report": {
+    "duration_ms": 2000.0,
+    "peak_dbfs": -1.011,
+    "sync_ms": 2.188,
+    "sync_method": "onset_-40dB",
+    "loop": false,
+    "sample_rate": 48000,
+    "channels": 2
+  },
+  "summary": "take.wav: step/gravel (2.00 s, peak at 0.01 s, -15 LUFS, clean) [named]\nplayed: 4 events as a row at 1.8 a second; one event: events=1 or \"a single ...\"",
+  "other_matches": [],
+  "unknown": [],
+  "not_in_sound": [],
+  "checks": {
+    "ok": true,
+    "warnings": [],
+    "notes": [
+      {
+        "code": "tail",
+        "msg": "the tail rises again by 224 dB (a second event, a roll or a double member)"
+      },
+      {
+        "code": "silence",
+        "msg": "557 ms of digital silence inside"
+      }
+    ]
+  },
+  "ignored": [],
+  "events_s": [
+    0.0,
+    0.541,
+    1.088,
+    1.626
+  ],
+  "engine": "earshot-1.0.0",
+  "id": "gen-2c9a49c0a6c1b33d",
+  "sha256": "2c9a49c0a6c1b33d3acd9e65be3a56935a105565d790e6c3721c4ae4e100f9e7",
+  "path": "gravel.wav",
+  "recipe_path": "gravel.recipe.json"
+}

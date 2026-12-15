@@ -1,4 +1,4 @@
 interface:
   display_name: "Curio Sound"
-  short_description: "Создание звуков, поиск музыки и монтаж"
-  default_prompt: "Используй $curio-sound, чтобы создать или подобрать звуки для проекта и сохранить нужные файлы и рецепты."
+  short_description: "Синтез Earshot, поиск музыки и монтаж"
+  default_prompt: "Используй $curio-sound, чтобы создать звуки через Earshot или подобрать записи для проекта и сохранить нужные файлы и рецепты."

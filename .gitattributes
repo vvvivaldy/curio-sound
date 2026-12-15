@@ -7,3 +7,6 @@
 *.jsonl text eol=lf
 web/data.js linguist-generated=true
 catalog/*.json* linguist-generated=true
+
+vendor/earshot/** linguist-vendored=true
+*.npz binary

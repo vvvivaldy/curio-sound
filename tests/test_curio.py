@@ -68,7 +68,7 @@ class LibraryTest(unittest.TestCase):
         data=subprocess.check_output([sys.executable,"curio.py","mcp"],input="\n".join(map(json.dumps,lines))+"\n",text=True)
         replies={r["id"]:r["result"] for r in map(json.loads,data.splitlines())}
         self.assertNotIn(1,replies)
-        self.assertEqual({t["name"] for t in replies[2]["tools"]},{"curio_search","curio_info","curio_cue","curio_make"})
+        self.assertEqual({t["name"] for t in replies[2]["tools"]},{"curio_search","curio_info","curio_cue","curio_make","curio_earshot"})
         self.assertEqual(json.loads(replies[3]["content"][0]["text"])["sounds"][0]["id"],"ear-design-rain-leaves")
         self.assertEqual(json.loads(replies[4]["content"][0]["text"])["start_ms"],191)
         self.assertIn("2026-07-28",replies[5]["supportedVersions"])
